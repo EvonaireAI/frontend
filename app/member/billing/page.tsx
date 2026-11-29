@@ -16,6 +16,7 @@ import {
   type Invoice,
 } from "@/lib/subscription"
 import { planDisplayName } from "@/lib/plans"
+import { isAllowedExternalUrl } from "@/lib/external-navigation"
 import {
   AlertTriangle,
   CheckCircle,
@@ -331,7 +332,16 @@ export default function BillingPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
-                    {invoices.map((inv) => (
+                    {invoices.map((inv) => {
+                      // Processor-hosted links only — same allowlist the
+                      // checkout and portal flows use.
+                      const invoiceUrl = isAllowedExternalUrl(inv.hosted_invoice_url)
+                        ? inv.hosted_invoice_url
+                        : null
+                      const pdfUrl = isAllowedExternalUrl(inv.invoice_pdf)
+                        ? inv.invoice_pdf
+                        : null
+                      return (
                       <tr key={inv.id} className="hover:bg-secondary/30 transition-colors">
                         <td className="px-5 py-3.5 text-foreground whitespace-nowrap">
                           {formatDate(new Date(inv.created * 1000), "MMM d, yyyy")}
@@ -352,9 +362,9 @@ export default function BillingPage() {
                         </td>
                         <td className="px-5 py-3.5 text-right">
                           <div className="inline-flex items-center gap-2">
-                            {inv.hosted_invoice_url && (
+                            {invoiceUrl && (
                               <a
-                                href={inv.hosted_invoice_url}
+                                href={invoiceUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-1 text-xs text-primary hover:text-gold-muted transition-colors"
@@ -363,9 +373,9 @@ export default function BillingPage() {
                                 {tr("View")}
                               </a>
                             )}
-                            {inv.invoice_pdf && (
+                            {pdfUrl && (
                               <a
-                                href={inv.invoice_pdf}
+                                href={pdfUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 title={tr("Download PDF")}
@@ -375,13 +385,14 @@ export default function BillingPage() {
                                 {tr("PDF")}
                               </a>
                             )}
-                            {!inv.hosted_invoice_url && !inv.invoice_pdf && (
+                            {!invoiceUrl && !pdfUrl && (
                               <span className="text-xs text-muted-foreground">—</span>
                             )}
                           </div>
                         </td>
                       </tr>
-                    ))}
+                      )
+                    })}
                   </tbody>
                 </table>
               </div>
