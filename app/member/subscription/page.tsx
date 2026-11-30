@@ -1,12 +1,15 @@
 "use client"
 
 import Link from "next/link"
+import { useEffect, useState } from "react"
 import { useAuth } from "@/lib/auth-context"
 import { getSubscriptionAccess } from "@/lib/auth"
 import { useEntitlements } from "@/lib/entitlements-context"
+import { fetchSubscription } from "@/lib/subscription"
+import { isAllowedExternalUrl } from "@/lib/external-navigation"
 import { PLAN_PRICES, PRICING_PLANS, planDisplayName, type PlanKey } from "@/lib/plans"
 import { Badge } from "@/components/ui/badge"
-import { AlertTriangle, CheckCircle, CreditCard, Loader2, Sparkles, XCircle } from "lucide-react"
+import { AlertTriangle, CheckCircle, CreditCard, ExternalLink, Loader2, Sparkles, XCircle } from "lucide-react"
 import { tr, trNode } from "@/lib/i18n"
 
 
@@ -46,6 +49,22 @@ function StatusBadge({ status }: { status: string }) {
 export default function SubscriptionPage() {
   const { user } = useAuth()
   const { planName } = useEntitlements()
+  const [portalUrl, setPortalUrl] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (!user || (user.subscription_plan ?? "free") === "free") return
+    let cancelled = false
+    fetchSubscription()
+      .then((details) => {
+        if (!cancelled && details.portal_url && isAllowedExternalUrl(details.portal_url)) {
+          setPortalUrl(details.portal_url)
+        }
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [user])
 
   if (!user) {
     return (
@@ -150,6 +169,17 @@ export default function SubscriptionPage() {
             </Link>
           ) : (
             <>
+              {portalUrl && (
+                <a
+                  href={portalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full h-12 rounded-xl border border-border text-foreground font-semibold text-sm hover:border-gold/50 hover:text-gold transition-all duration-300 flex items-center justify-center gap-2"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  {tr("Manage billing")}
+                </a>
+              )}
               {!isPaidActive && (
                 <Link
                   href="/member/upgrade"
@@ -160,7 +190,7 @@ export default function SubscriptionPage() {
                 </Link>
               )}
               <p className="text-xs text-muted-foreground text-center pt-1">
-                {tr("To update your payment method or cancel, please contact support or manage your subscription through Stripe.")}
+                {tr("To update your payment method or cancel, use your billing portal or contact support.")}
               </p>
             </>
           )}

@@ -16,6 +16,7 @@ import {
   type Invoice,
 } from "@/lib/subscription"
 import { planDisplayName } from "@/lib/plans"
+import { isAllowedExternalUrl } from "@/lib/external-navigation"
 import {
   AlertTriangle,
   CheckCircle,
@@ -331,13 +332,24 @@ export default function BillingPage() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
-                    {invoices.map((inv) => (
+                    {invoices.map((inv) => {
+                      // Processor-hosted links only — same allowlist the
+                      // checkout and portal flows use.
+                      const invoiceUrl = isAllowedExternalUrl(inv.hosted_invoice_url)
+                        ? inv.hosted_invoice_url
+                        : null
+                      const pdfUrl = isAllowedExternalUrl(inv.invoice_pdf)
+                        ? inv.invoice_pdf
+                        : null
+                      return (
                       <tr key={inv.id} className="hover:bg-secondary/30 transition-colors">
                         <td className="px-5 py-3.5 text-foreground whitespace-nowrap">
                           {formatDate(new Date(inv.created * 1000), "MMM d, yyyy")}
                         </td>
                         <td className="px-5 py-3.5 text-muted-foreground whitespace-nowrap hidden sm:table-cell">
-                          {trNode("until {p0}", { p0: formatDate(new Date(inv.period_end * 1000), "MMM d") })}
+                          {inv.period_end
+                            ? trNode("until {p0}", { p0: formatDate(new Date(inv.period_end * 1000), "MMM d") })
+                            : "—"}
                         </td>
                         <td className="px-5 py-3.5 text-foreground font-medium whitespace-nowrap">
                           ${(inv.amount_paid / 100).toFixed(2)}
@@ -350,29 +362,37 @@ export default function BillingPage() {
                         </td>
                         <td className="px-5 py-3.5 text-right">
                           <div className="inline-flex items-center gap-2">
-                            <a
-                              href={inv.hosted_invoice_url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-xs text-primary hover:text-gold-muted transition-colors"
-                            >
-                              <ExternalLink className="w-3 h-3" />
-                              {tr("View")}
-                            </a>
-                            <a
-                              href={inv.invoice_pdf}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              title={tr("Download PDF")}
-                              className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
-                            >
-                              <FileDown className="w-3.5 h-3.5" />
-                              {tr("PDF")}
-                            </a>
+                            {invoiceUrl && (
+                              <a
+                                href={invoiceUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-xs text-primary hover:text-gold-muted transition-colors"
+                              >
+                                <ExternalLink className="w-3 h-3" />
+                                {tr("View")}
+                              </a>
+                            )}
+                            {pdfUrl && (
+                              <a
+                                href={pdfUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                title={tr("Download PDF")}
+                                className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
+                              >
+                                <FileDown className="w-3.5 h-3.5" />
+                                {tr("PDF")}
+                              </a>
+                            )}
+                            {!invoiceUrl && !pdfUrl && (
+                              <span className="text-xs text-muted-foreground">—</span>
+                            )}
                           </div>
                         </td>
                       </tr>
-                    ))}
+                      )
+                    })}
                   </tbody>
                 </table>
               </div>
