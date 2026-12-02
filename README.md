@@ -1,13 +1,25 @@
+<div align="center">
+
 # EVONAIRE INC.
 
 ### Autonomy · Consent · Sovereignty · Benevolence · Regeneration
 
-**Established:** May 30, 2025  
-**Legal Structure:** Delaware Public Benefit Corporation  
-**Organization:** Independent Technology and Research Organization  
-**Development Status:** Active Development
+**Independent Technology and Research Organization**
 
-[Official Website](https://evonaire.ai) | [GitHub Organization](https://github.com/evonaireai)
+![Status](https://img.shields.io/badge/Status-Active%20Development-2E7D32)
+![Architecture](https://img.shields.io/badge/Architecture-Modular-455A64)
+![Frontend](https://img.shields.io/badge/Frontend-Next.js-000000)
+![License](https://img.shields.io/badge/License-Proprietary-800020)
+![Privacy](https://img.shields.io/badge/Privacy-By%20Design-1565C0)
+![Consent](https://img.shields.io/badge/Consent-First-6A1B9A)
+
+[Official Website](https://evonaire.ai) · [GitHub Organization](https://github.com/evonaireai)
+
+**Established May 30, 2025**
+
+Delaware Public Benefit Corporation
+
+</div>
 
 ---
 
@@ -22,6 +34,7 @@
 - [Proprietary Technology](#proprietary-technology)
 - [Technology Stack](#technology-stack)
 - [Frontend Architecture](#frontend-architecture)
+- [Frontend Development Standards](#frontend-development-standards)
 - [Independent Infrastructure](#independent-infrastructure)
 - [Intellectual Property](#intellectual-property)
 - [Privacy and Consent](#privacy-and-consent)
@@ -35,28 +48,64 @@
 - [Responsible Disclosure](#responsible-disclosure)
 - [Development Status](#development-status)
 - [License and Copyright](#license-and-copyright)
+- [Official Resources](#official-resources)
 
 ---
 
 ## Overview
 
-EVONAIRE INC. is an independent, purpose-driven technology organization developing a consent-first digital ecosystem centered on human autonomy, intellectual property integrity, education, creative expression, community, care, and planetary responsibility.
+EVONAIRE INC. is an independent, purpose-driven technology
+and research organization developing a consent-first digital
+ecosystem centered on human autonomy, intellectual property
+integrity, education, creative expression, community, care,
+and planetary responsibility.
 
-Evonaire seeks to establish a technological environment in which individuals retain meaningful authority over their participation, information, intellectual property, permissions, and digital experiences.
+Evonaire seeks to establish technological environments in
+which individuals retain meaningful authority over their
+participation, information, intellectual property,
+permissions, and digital experiences.
 
-Our long-term direction is the development of independently governed, company-controlled technological infrastructure supporting ethical innovation, privacy, accessibility, sustainability, security, and intergenerational wellbeing.
+This repository supports the frontend application layer
+of the broader Evonaire ecosystem.
+
+The frontend is intended to provide accessible,
+privacy-conscious, responsive, and consent-aware interfaces
+through which authorized individuals interact with
+Evonaire's platform services.
+
+| Organizational Information | Description |
+| :--- | :--- |
+| Legal Name | EVONAIRE INC. |
+| Established | May 30, 2025 |
+| Legal Structure | Delaware Public Benefit Corporation |
+| Organization | Independent Technology and Research |
+| Repository | Frontend Application |
+| Development Status | Active Development |
+| Architectural Direction | Company-Controlled Infrastructure |
+| Intellectual Property | Proprietary Company-Owned Materials |
+| Public Website | https://evonaire.ai |
 
 ---
 
 ## Mission
 
-To develop ethical, protective, and regenerative technologies that advance human autonomy, preserve intellectual integrity, strengthen individual sovereignty, and support responsible technological evolution.
+To develop ethical, protective, and regenerative technologies
+that advance human autonomy, preserve intellectual integrity,
+strengthen individual sovereignty, and support responsible
+technological evolution.
 
 ---
 
 ## Vision
 
-A technological future in which innovation serves humanity and the planet without compromising individual dignity, freedom, privacy, consent, or independence.
+A technological future in which innovation serves humanity
+and the planet without compromising individual dignity,
+freedom, privacy, consent, or independence.
+
+Evonaire's long-term vision encompasses independently
+governed technology, sustainable infrastructure, responsible
+artificial intelligence, intellectual property stewardship,
+and intergenerational wellbeing.
 
 ---
 
@@ -84,24 +133,32 @@ A technological future in which innovation serves humanity and the planet withou
 
 ## Platform Architecture
 
-The Evonaire ecosystem is designed around four principal dashboards.
+The Evonaire ecosystem is designed around four principal
+dashboard environments.
 
-| Dashboard | Purpose |
+| Dashboard | Intended Purpose |
 | :--- | :--- |
-| **Seeker** | Education, discovery, creative experiences, personal reflection, and community participation |
+| **Seeker** | Education, discovery, creative experiences, reflection, and community participation |
 | **Creator** | Original content creation, publishing, intellectual property management, licensing, and earnings |
-| **Guardian** | Independent gig-based care services, scheduling, education, professional boundaries, and time-based compensation |
-| **Steward** | Internal governance, security, compliance, platform integrity, and operational oversight |
+| **Guardian** | Independent gig-based care services, education, scheduling, professional boundaries, and time-based compensation |
+| **Steward** | Internal governance, security, compliance, platform integrity, and authorized operational oversight |
 
-The Guardian Dashboard is distinct from conventional content moderation.
+The Guardian Dashboard is distinct from conventional
+content moderation and is intended to support authorized,
+clearly defined service relationships.
 
-All dashboard permissions must be enforced through authorized backend services.
+Dashboard visibility does not independently establish
+authorization.
+
+Authentication, access control, licensing, and protected
+operations must be enforced through authorized backend
+services.
 
 ---
 
 ## Platform Features
 
-| Feature | Description |
+| Feature | Intended Function |
 | :--- | :--- |
 | **Sacred Library** | Educational and creative resources |
 | **The Agora** | Ethical digital marketplace |
@@ -115,29 +172,44 @@ All dashboard permissions must be enforced through authorized backend services.
 | **Gateway** | Responsible onboarding and authorized access |
 | **Holding Garden** | Capacity-aware platform admission |
 
-Features remain subject to development, validation, and authorized release.
+Platform participation is intended to remain voluntary,
+with appropriate mechanisms for withdrawal, permission
+management, and authorized access.
+
+Features remain subject to development, validation,
+applicable legal requirements, and authorized release.
 
 ---
 
 ## Proprietary Technology
 
-EVONAIRE INC. is developing an interconnected portfolio of original technological systems and frameworks.
+EVONAIRE INC. is developing an interconnected portfolio
+of original technological systems, architectures,
+and governance frameworks.
+
+The following descriptions represent public-facing
+functional objectives rather than technical disclosures.
 
 ### ClaimChain™
 
-Consent, authorization, intellectual property provenance, and evidence-integrity infrastructure.
+Consent, authorization, intellectual property provenance,
+and evidence-integrity infrastructure.
 
-Designed to support accountable records of permissions, licensing, attribution, and revocation.
+Designed to support accountable records of permissions,
+licensing, attribution, and revocation.
 
 ### Live Rights™
 
-Permission-verification infrastructure designed to evaluate current authorization before protected information, content, or intellectual property is accessed or utilized.
+Permission-verification infrastructure designed to evaluate
+current authorization before protected information,
+content, or intellectual property is accessed or utilized.
 
 ### UPstream™ Licensing
 
-A consent-first intellectual property licensing framework supporting:
+A consent-first intellectual property licensing framework
+intended to support:
 
-- Ownership
+- Intellectual property ownership
 - Authorized usage
 - Attribution
 - Licensing restrictions
@@ -147,90 +219,228 @@ A consent-first intellectual property licensing framework supporting:
 
 ### Resonance Trust Synthesis — RTS
 
-A proposed trust, safety, capacity-management, and governance decision-support framework.
+A proposed trust, safety, capacity-management, and
+governance decision-support framework.
 
-RTS is intended to support accountable platform operations using documented and reviewable information without unauthorized psychological profiling or private mental-state inference.
+RTS is intended to support accountable platform operations
+through documented and reviewable information without
+unauthorized psychological profiling or private
+mental-state inference.
 
 ### Horae™
 
-Time-management and session-accountability infrastructure supporting authorized services, scheduling, and time-based operations.
+Time-management and session-accountability infrastructure
+intended to support authorized services, scheduling,
+and time-based operations.
 
 ### GAIA
 
-A proposed ethical artificial intelligence architecture centered on human autonomy, bounded assistance, privacy, consent, and responsible interaction.
+A proposed ethical artificial intelligence architecture
+centered on human autonomy, bounded assistance, privacy,
+consent, and responsible interaction.
 
-GAIA is designed to respect individual boundaries, refusal, silence, and withdrawal of participation.
+GAIA's design objectives include respect for individual
+boundaries, refusal, silence, and withdrawal of participation.
 
 ### MirrorShield™
 
-A defensive cybersecurity architecture supporting privacy, application integrity, information protection, and operational resilience.
+A defensive cybersecurity architecture intended to support
+privacy, application integrity, information protection,
+and operational resilience.
 
 ### EvoCom
 
-A long-term research and communications initiative governed by scientific integrity, ethical development, consent, privacy, and technological feasibility.
+A long-term communications research initiative governed
+by scientific integrity, ethical development, consent,
+privacy, and technological feasibility.
 
 ### Aegis
 
-A protection and resilience initiative supporting authorized defensive technologies, infrastructure integrity, operational continuity, and responsible technological development.
+A protection and resilience initiative intended to support
+authorized defensive technologies, infrastructure
+integrity, and operational continuity.
 
-> All proposed and research-stage technologies remain subject to scientific, technical, ethical, legal, and safety validation.
+> [!IMPORTANT]
+> All proposed and research-stage technologies remain subject
+> to scientific, technical, ethical, legal, and safety
+> validation. Public descriptions do not establish the
+> availability or demonstrated effectiveness of these systems.
 
 ---
 
 ## Technology Stack
 
-The existing application foundation utilizes established software technologies while Evonaire develops its independently governed proprietary application architecture.
+The existing application foundation utilizes established
+software technologies while EVONAIRE INC. develops its
+independently governed proprietary application architecture.
+
+### Frontend Technologies
 
 | Category | Technology |
 | :--- | :--- |
-| Frontend | [Next.js](https://nextjs.org/) |
-| Programming Languages | TypeScript, JavaScript, Python |
-| Backend | [Django](https://www.djangoproject.com/) |
-| API Framework | [Django REST Framework](https://www.django-rest-framework.org/) |
+| Framework | [Next.js](https://nextjs.org/) |
+| Application Library | [React](https://react.dev/) |
+| Primary Language | [TypeScript](https://www.typescriptlang.org/) |
+| Supporting Language | JavaScript |
 | Styling | [Tailwind CSS](https://tailwindcss.com/) |
-| UI Components | [shadcn/ui](https://ui.shadcn.com/), [Radix UI](https://www.radix-ui.com/) |
+| UI Components | [shadcn/ui](https://ui.shadcn.com/) |
+| Interface Primitives | [Radix UI](https://www.radix-ui.com/) |
 | Forms | React Hook Form |
 | Validation | Zod |
 | Data Visualization | Recharts |
 | Icons | Lucide React |
 | Typography | Geist |
-| Version Control | Git, GitHub |
-| Current Hosting | Vercel, DigitalOcean |
-| Target Hosting | Company-controlled computing infrastructure |
-| Architecture | Modular, role-based application architecture |
 
-Third-party technologies remain subject to their respective licensing requirements.
+### Backend Integration
 
-EVONAIRE INC. does not claim ownership of independently owned frameworks, libraries, or technologies.
+| Category | Technology |
+| :--- | :--- |
+| Backend Language | Python |
+| Backend Framework | [Django](https://www.djangoproject.com/) |
+| API Framework | [Django REST Framework](https://www.django-rest-framework.org/) |
+| Integration | Authorized Application APIs |
+| Architecture | Modular, Role-Based Services |
+
+### Infrastructure and Development
+
+| Category | Technology or Direction |
+| :--- | :--- |
+| Version Control | Git |
+| Source-Code Management | GitHub |
+| Existing Hosting Providers | Vercel, DigitalOcean |
+| Target Infrastructure | Company-Controlled Computing |
+| Application Architecture | Modular and Portable |
+| Development Direction | Independently Governed Systems |
+
+Third-party software remains subject to its respective
+ownership, licensing, attribution, and usage requirements.
+
+EVONAIRE INC. does not claim ownership of independently
+owned frameworks, libraries, or technologies.
 
 ---
 
 ## Frontend Architecture
 
-The frontend architecture is designed to support:
+The frontend application is designed to provide a
+consistent, accessible, secure, and consent-aware
+interface across authorized platform environments.
+
+### Architectural Objectives
 
 - Modular application development
+- Reusable interface components
 - Role-aware user experiences
-- Accessible and responsive interfaces
+- Responsive application layouts
 - Centralized application services
 - Consent-aware navigation
 - Privacy-preserving interactions
 - Secure backend integration
-- Internationalization
+- Internationalization readiness
 - Independently governed design systems
 - Infrastructure portability
 - Responsible dependency management
 - Long-term maintainability
 
-Authoritative authentication, authorization, licensing, and protected-data decisions must be enforced through approved backend services.
+### Conceptual Application Architecture
+
+The following diagram represents the public conceptual
+architecture rather than an internal deployment topology.
+
+~~~mermaid
+flowchart TD
+    A[Authorized Platform Interface] --> B[Frontend Application]
+
+    B --> C[Seeker Dashboard]
+    B --> D[Creator Dashboard]
+    B --> E[Guardian Dashboard]
+    B --> F[Steward Dashboard]
+
+    C --> G[Authorized Application Services]
+    D --> G
+    E --> G
+    F --> G
+
+    G --> H[Backend Authorization]
+    H --> I[Consent and Licensing Services]
+    H --> J[Platform Services]
+    H --> K[Security and Governance]
+~~~
+
+### Architectural Boundaries
+
+The frontend must not operate as the sole authority
+for security-sensitive decisions.
+
+| Application Function | Authoritative Responsibility |
+| :--- | :--- |
+| Interface Presentation | Frontend |
+| Accessible Navigation | Frontend |
+| Responsive Design | Frontend |
+| Authentication | Authorized Backend |
+| Access Authorization | Authorized Backend |
+| Licensing Enforcement | Authorized Backend |
+| Protected Data Processing | Authorized Backend |
+| Financial Authorization | Authorized Backend |
+| Security Enforcement | Authorized Security Services |
+| Governance Decisions | Authorized Governance Services |
+
+> [!NOTE]
+> This architecture communicates intended functional
+> responsibilities without disclosing private source-code
+> structures, internal service locations, credentials,
+> or security configurations.
+
+---
+
+## Frontend Development Standards
+
+Frontend development is intended to follow documented,
+maintainable, accessible, and security-conscious practices.
+
+| Development Area | Standard |
+| :--- | :--- |
+| Code Quality | Maintainable and documented source code |
+| Type Safety | Consistent TypeScript usage |
+| Components | Modular and reusable interface components |
+| Accessibility | WCAG 2.2 AA alignment objectives |
+| Security | Secure application integration |
+| Privacy | Data minimization and purpose limitation |
+| Consent | Explicit and understandable permissions |
+| Performance | Responsible resource utilization |
+| Testing | Appropriate functional and accessibility testing |
+| Dependencies | Reviewed and lawfully licensed dependencies |
+| Documentation | Accurate and maintained technical documentation |
+| Deployment | Authorized and reviewed release procedures |
+
+### Interface Integrity
+
+Frontend interfaces should avoid:
+
+- Deceptive interface patterns
+- Coercive participation mechanisms
+- Misleading authorization requests
+- Unauthorized information collection
+- Unnecessary tracking
+- Manipulative engagement mechanisms
+- Artificial urgency
+- Hidden consent changes
+- Inaccessible withdrawal mechanisms
+
+Participation, refusal, and withdrawal should remain
+understandable and accessible.
 
 ---
 
 ## Independent Infrastructure
 
-EVONAIRE INC. is pursuing a progressive transition from externally hosted infrastructure toward company-controlled computing environments.
+EVONAIRE INC. is pursuing a progressive transition
+toward company-controlled computing environments.
 
-The objective is to reduce unnecessary reliance on external technology providers while preserving lawful interoperability, security, and operational continuity.
+The objective is to reduce unnecessary external
+dependencies while preserving lawful interoperability,
+security, accessibility, sustainability, and operational
+continuity.
 
 ### Infrastructure Objectives
 
@@ -250,7 +460,7 @@ The objective is to reduce unnecessary reliance on external technology providers
 
 ### Infrastructure Roadmap
 
-| Phase | Objective |
+| Phase | Strategic Objective |
 | :--- | :--- |
 | I | Infrastructure and dependency assessment |
 | II | Application portability and reproducible builds |
@@ -261,15 +471,19 @@ The objective is to reduce unnecessary reliance on external technology providers
 | VII | Retirement of unnecessary external services |
 | VIII | Continuous proprietary infrastructure development |
 
-The infrastructure transition is an ongoing strategic initiative and is not represented as completed.
+> [!NOTE]
+> Infrastructure independence is an ongoing strategic
+> objective and is not represented as completed.
 
 ---
 
 ## Intellectual Property
 
-EVONAIRE INC. prioritizes the lawful protection and stewardship of its original intellectual property.
+EVONAIRE INC. prioritizes the lawful protection,
+development, and stewardship of its original
+intellectual property.
 
-Protected company-owned materials may include:
+Company-owned intellectual property may include:
 
 - Original source code
 - Proprietary algorithms
@@ -283,10 +497,30 @@ Protected company-owned materials may include:
 - Educational materials
 - Brand assets
 - Proprietary technological frameworks
+- Original application services
 
-Evonaire's intellectual property strategy emphasizes lawful ownership, provenance, authorized access, licensing integrity, and protection against unauthorized commercial exploitation.
+Evonaire's intellectual property strategy emphasizes
+lawful ownership, provenance, authorized access,
+licensing integrity, and protection against unauthorized
+commercial exploitation.
 
-Third-party intellectual property rights and applicable open-source licensing obligations are respected.
+### Intellectual Property Boundaries
+
+| Material | Governing Rights |
+| :--- | :--- |
+| Company-Owned Original Materials | Applicable Evonaire intellectual property rights |
+| Third-Party Software | Respective third-party licenses |
+| Open-Source Dependencies | Applicable open-source licenses |
+| Creator-Owned Materials | Respective creator ownership and permissions |
+| Licensed Materials | Applicable licensing agreements |
+| Public Documentation | Applicable copyright and usage permissions |
+
+Public repository visibility does not independently
+transfer ownership or establish unrestricted permission
+to use proprietary materials.
+
+Nothing in this notice overrides applicable law,
+third-party licenses, or legally protected rights.
 
 ---
 
@@ -309,13 +543,21 @@ Evonaire's intended systems are designed around:
 - Protection against unauthorized recording
 - Protection against non-consensual profiling
 
-Participation in one service does not constitute blanket authorization for unrelated services, research, recording, artificial intelligence training, or secondary information usage.
+Participation in one service does not constitute blanket
+authorization for unrelated services, research, recording,
+artificial intelligence training, or secondary information
+usage.
+
+Consent does not automatically extend to future
+technologies, new processing purposes, or unrelated
+third-party services.
 
 ---
 
 ## Security and Safety
 
-EVONAIRE INC. prioritizes lawful, defensive, and accountable cybersecurity.
+EVONAIRE INC. prioritizes lawful, defensive,
+and accountable cybersecurity.
 
 Security development objectives include:
 
@@ -336,13 +578,24 @@ Security development objectives include:
 - Protection against unauthorized replication
 - Protection against unauthorized exploitation
 
-Security effectiveness remains subject to implementation, testing, and independent verification.
+Security research and testing must remain within
+authorized scope and applicable law.
+
+> [!WARNING]
+> Public documentation must not contain credentials,
+> private configuration details, confidential security
+> findings, personal information, or restricted
+> infrastructure information.
+
+Security effectiveness remains subject to implementation,
+testing, and appropriate verification.
 
 ---
 
 ## Ethical Artificial Intelligence
 
-Evonaire's artificial intelligence development is guided by:
+Evonaire's artificial intelligence development is
+guided by:
 
 - Human autonomy
 - Human oversight
@@ -357,17 +610,28 @@ Evonaire's artificial intelligence development is guided by:
 - Environmental responsibility
 - Appropriate human control
 
-Evonaire prohibits unauthorized experimentation, covert monitoring, unsolicited emotional profiling, and non-consensual inference of private mental states.
+Evonaire prohibits unauthorized experimentation,
+covert monitoring, unsolicited emotional profiling,
+and non-consensual inference of private mental states
+within its authorized systems and operations.
 
-Artificial intelligence research must remain grounded in demonstrable scientific evidence and appropriate safety review.
+Artificial intelligence participation must not be
+treated as blanket consent for model training,
+unrelated data processing, or secondary research.
+
+Artificial intelligence research must remain grounded
+in demonstrable scientific evidence and appropriate
+safety review.
 
 ---
 
 ## Accessibility
 
-EVONAIRE INC. seeks to develop accessible technological environments that respect individual differences, languages, cultures, and communication preferences.
+EVONAIRE INC. seeks to develop accessible technological
+environments that respect individual differences,
+languages, cultures, and communication preferences.
 
-Accessibility objectives include:
+### Accessibility Objectives
 
 - WCAG 2.2 AA alignment
 - Screen-reader compatibility
@@ -389,13 +653,16 @@ Accessibility objectives include:
 | Adults | Authorized platform participation |
 | Elders | Education, teaching, knowledge-sharing, and authorized services |
 
-Accessibility and age-appropriate protections remain subject to implementation, testing, and applicable legal requirements.
+Accessibility and age-appropriate protections remain
+subject to implementation, testing, and applicable
+legal requirements.
 
 ---
 
 ## Environmental Responsibility
 
-Evonaire approaches technological development through a regenerative and resource-conscious perspective.
+Evonaire approaches technological development through
+a regenerative and resource-conscious perspective.
 
 Environmental objectives include:
 
@@ -411,13 +678,20 @@ Environmental objectives include:
 - Long-term infrastructure durability
 - Measurable environmental accountability
 
-Technological independence should support both operational resilience and planetary responsibility.
+Frontend development should contribute to environmental
+responsibility through efficient application resources,
+appropriate media optimization, responsible dependency
+selection, and reduced unnecessary processing.
+
+Technological independence should support both
+operational resilience and planetary responsibility.
 
 ---
 
 ## Research and Development
 
-EVONAIRE INC. maintains a future-facing research vision spanning:
+EVONAIRE INC. maintains a future-facing research
+vision spanning:
 
 - Computer science
 - Artificial intelligence
@@ -435,9 +709,17 @@ EVONAIRE INC. maintains a future-facing research vision spanning:
 - Long-term technological resilience
 - Intergenerational technology governance
 
-Research initiatives are subject to scientific feasibility, ethical review, applicable law, appropriate authorization, and established safety requirements.
+Research initiatives are subject to scientific
+feasibility, ethical review, applicable law,
+appropriate authorization, and established
+safety requirements.
 
-Research concepts do not represent claims of existing technological capabilities.
+Research concepts do not represent claims of existing
+technological capabilities.
+
+Confidential research, unpublished methods, proprietary
+technical specifications, and restricted development
+materials are excluded from this public documentation.
 
 ---
 
@@ -445,29 +727,44 @@ Research concepts do not represent claims of existing technological capabilities
 
 EVONAIRE INC. is an independent organization.
 
-The company seeks to maintain authority over its original intellectual property, strategic direction, research, technological architecture, operational decisions, and public benefit mission.
+The company seeks to maintain authority over its
+original intellectual property, strategic direction,
+research, technological architecture, operational
+decisions, and public benefit mission.
 
-External software and infrastructure dependencies are evaluated according to:
+External software and infrastructure dependencies
+are evaluated according to:
 
 - Security
 - Licensing
 - Privacy
 - Interoperability
 - Sustainability
+- Accessibility
 - Operational necessity
 - Long-term independence
 
-References to third-party technologies do not establish ownership, endorsement, sponsorship, partnership, or organizational affiliation.
+References to third-party technologies do not establish
+ownership, endorsement, sponsorship, partnership,
+or organizational affiliation.
+
+Evonaire's organizational identity and public benefit
+mission remain independently governed.
 
 ---
 
 ## Contributing
 
-Public visibility of this repository does not independently establish permission to modify, redistribute, or commercially exploit its contents.
+Public visibility of this repository does not
+independently establish unrestricted permission
+to modify, redistribute, or commercially exploit
+its proprietary contents.
 
-Contributions must follow applicable repository licensing, authorized contribution procedures, and intellectual property requirements.
+Contributions are subject to applicable repository
+licensing, authorized contribution procedures,
+and intellectual property requirements.
 
-### Development Standards
+### Development Requirements
 
 - Secure coding practices
 - Maintainable application architecture
@@ -480,55 +777,111 @@ Contributions must follow applicable repository licensing, authorized contributi
 - Ethical technological development
 - Authorized deployment procedures
 
-Unauthorized access to private repositories, systems, or environments is prohibited.
+Contributors must possess appropriate rights to any
+materials submitted for incorporation into the project.
+
+Unauthorized access to private repositories, systems,
+or environments is prohibited.
 
 ---
 
 ## Responsible Disclosure
 
-EVONAIRE INC. supports responsible, good-faith reporting of security vulnerabilities.
+EVONAIRE INC. supports responsible, good-faith
+reporting of security vulnerabilities.
 
-Confidential security findings, credentials, personal information, and sensitive technical evidence must not be published in public GitHub issues.
+Confidential security findings, credentials,
+personal information, and sensitive technical
+evidence must not be published in public GitHub issues.
 
-Security testing must remain within explicitly authorized scope and applicable law.
+Security testing must remain within explicitly
+authorized scope and applicable law.
 
-Where available, refer to the repository's `SECURITY.md` for approved reporting procedures.
+Where available, refer to the repository's
+`SECURITY.md` for approved reporting procedures.
+
+Public repository visibility does not independently
+authorize security testing against private systems,
+production services, or third-party infrastructure.
 
 ---
 
 ## Development Status
 
-**Status: Active Development**
+**Current Status: Active Development**
 
-Evonaire's platform, proprietary systems, research initiatives, and independent infrastructure are undergoing progressive development.
+Evonaire's platform, proprietary systems, research
+initiatives, and independent infrastructure are
+undergoing progressive development.
 
-This repository represents a component of the broader Evonaire technological ecosystem.
+| Development Area | Public Status |
+| :--- | :--- |
+| Frontend Application | Active Development |
+| Platform Architecture | Progressive Development |
+| Proprietary Systems | Development and Research |
+| Accessibility | Implementation and Validation Objectives |
+| Security Architecture | Development and Validation |
+| Artificial Intelligence | Research and Development |
+| Independent Infrastructure | Strategic Transition Objective |
+| Environmental Responsibility | Ongoing Design Objective |
+| Future Research | Subject to Feasibility and Review |
 
-References to planned features, research initiatives, and architectural objectives do not constitute representations of:
+References to planned features, research initiatives,
+and architectural objectives do not constitute
+representations of:
 
 - Completed functionality
 - Verified security effectiveness
 - Regulatory approval
 - Scientific validation
 - Completed infrastructure independence
+- Guaranteed system availability
+- Completed accessibility certification
 
-Production releases remain subject to appropriate development, testing, review, and authorization.
+Production releases remain subject to appropriate
+development, testing, review, and authorization.
 
 ---
 
 ## License and Copyright
 
+### Copyright Notice
+
 **Copyright © 2025–2026 EVONAIRE INC.**
 
-All rights reserved in company-owned original materials, except where permissions are expressly granted through applicable licenses or authorized agreements.
+All rights reserved in company-owned original materials,
+except where permissions are expressly granted through
+applicable licenses, authorized agreements, or law.
 
-Repository visibility does not independently grant an open-source license.
+### Proprietary Materials
 
-Unauthorized reproduction, redistribution, commercial exploitation, intellectual property extraction, artificial intelligence training, sublicensing, or modification of proprietary materials is prohibited to the extent permitted by applicable law.
+Public repository visibility does not independently
+grant an open-source license.
 
-Third-party software, libraries, frameworks, and assets retain their respective ownership and licensing conditions.
+Unauthorized reproduction, redistribution, commercial
+exploitation, intellectual property extraction,
+artificial intelligence training, sublicensing,
+or modification of company-owned proprietary materials
+is prohibited to the extent permitted by applicable law.
 
-Refer to the applicable repository `LICENSE` file and authorized agreements for governing permissions.
+### Third-Party Materials
+
+Third-party software, libraries, frameworks, and assets
+retain their respective ownership and licensing conditions.
+
+EVONAIRE INC. respects applicable third-party
+intellectual property rights and open-source
+licensing obligations.
+
+### Governing Permissions
+
+Refer to the applicable repository `LICENSE` file,
+third-party license notices, and authorized agreements
+for governing permissions.
+
+Nothing in this README limits rights expressly granted
+by applicable law, valid licenses, or GitHub's applicable
+Terms of Service.
 
 ---
 
@@ -539,19 +892,26 @@ Refer to the applicable repository `LICENSE` file and authorized agreements for 
 | Official Website | [evonaire.ai](https://evonaire.ai) |
 | GitHub Organization | [github.com/evonaireai](https://github.com/evonaireai) |
 
+Official public resources provide authorized information
+regarding the organization and its technological direction.
+
 ---
 
 <div align="center">
 
 # EVONAIRE INC.
 
-**Independent. Ethical. Protective. Regenerative.**
+### Independent. Ethical. Protective. Regenerative.
 
-Established May 30, 2025
+**Established May 30, 2025**
 
 Delaware Public Benefit Corporation
 
-Developing technology for human autonomy, intellectual sovereignty, planetary wellbeing, and the generations yet to come.
+Developing technology for human autonomy,
+intellectual sovereignty, planetary wellbeing,
+and the generations yet to come.
+
+---
 
 ### Humanity · Earth · Technology · Responsibility
 
