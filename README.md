@@ -1,304 +1,564 @@
-# Evonaire — Frontend
+# EVONAIRE INC.
 
-The official frontend for **Evonaire**, a platform that connects creators and members through guided digital experiences called *rituals*. Built with a focus on trust, emotional safety, and controlled access.
+### Autonomy · Consent · Sovereignty · Benevolence · Regeneration
+
+**Established:** May 30, 2025  
+**Legal Structure:** Delaware Public Benefit Corporation  
+**Organization:** Independent Technology and Research Organization  
+**Development Status:** Active Development
+
+[Official Website](https://evonaire.ai) | [GitHub Organization](https://github.com/evonaireai)
 
 ---
-
-
 
 ## Table of Contents
 
 - [Overview](#overview)
-- [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [Environment Variables](#environment-variables)
-- [Roles & Routing](#roles--routing)
-- [Key Concepts](#key-concepts)
-- [Architecture Decisions](#architecture-decisions)
-- [Component Guide](#component-guide)
-- [API Integration](#api-integration)
-- [Design System](#design-system)
+- [Mission](#mission)
+- [Vision](#vision)
+- [Core Principles](#core-principles)
+- [Platform Architecture](#platform-architecture)
+- [Platform Features](#platform-features)
+- [Proprietary Technology](#proprietary-technology)
+- [Technology Stack](#technology-stack)
+- [Frontend Architecture](#frontend-architecture)
+- [Independent Infrastructure](#independent-infrastructure)
+- [Intellectual Property](#intellectual-property)
+- [Privacy and Consent](#privacy-and-consent)
+- [Security and Safety](#security-and-safety)
+- [Ethical Artificial Intelligence](#ethical-artificial-intelligence)
+- [Accessibility](#accessibility)
+- [Environmental Responsibility](#environmental-responsibility)
+- [Research and Development](#research-and-development)
+- [Organizational Independence](#organizational-independence)
 - [Contributing](#contributing)
+- [Responsible Disclosure](#responsible-disclosure)
+- [Development Status](#development-status)
+- [License and Copyright](#license-and-copyright)
 
 ---
 
 ## Overview
 
-Evonaire is a role-based platform with four user types — **Members**, **Creators**, **Moderators**, and **Admins** — each with their own dashboard and capabilities. The frontend is a Next.js 14 App Router application that communicates with a Django + DRF backend.
+EVONAIRE INC. is an independent, purpose-driven technology organization developing a consent-first digital ecosystem centered on human autonomy, intellectual property integrity, education, creative expression, community, care, and planetary responsibility.
+
+Evonaire seeks to establish a technological environment in which individuals retain meaningful authority over their participation, information, intellectual property, permissions, and digital experiences.
+
+Our long-term direction is the development of independently governed, company-controlled technological infrastructure supporting ethical innovation, privacy, accessibility, sustainability, security, and intergenerational wellbeing.
 
 ---
 
-## Tech Stack
+## Mission
+
+To develop ethical, protective, and regenerative technologies that advance human autonomy, preserve intellectual integrity, strengthen individual sovereignty, and support responsible technological evolution.
+
+---
+
+## Vision
+
+A technological future in which innovation serves humanity and the planet without compromising individual dignity, freedom, privacy, consent, or independence.
+
+---
+
+## Core Principles
+
+- Human autonomy
+- Decision sovereignty
+- Continuous and revocable consent
+- Intellectual property integrity
+- Privacy by design
+- Security by design
+- Accessibility by design
+- Accountability by design
+- Emotional safety
+- Freedom of participation and nonparticipation
+- Ethical artificial intelligence
+- Environmental responsibility
+- Scientific integrity
+- Non-exploitative technology
+- Organizational independence
+- Intergenerational stewardship
+- Long-term technological resilience
+
+---
+
+## Platform Architecture
+
+The Evonaire ecosystem is designed around four principal dashboards.
+
+| Dashboard | Purpose |
+| :--- | :--- |
+| **Seeker** | Education, discovery, creative experiences, personal reflection, and community participation |
+| **Creator** | Original content creation, publishing, intellectual property management, licensing, and earnings |
+| **Guardian** | Independent gig-based care services, scheduling, education, professional boundaries, and time-based compensation |
+| **Steward** | Internal governance, security, compliance, platform integrity, and operational oversight |
+
+The Guardian Dashboard is distinct from conventional content moderation.
+
+All dashboard permissions must be enforced through authorized backend services.
+
+---
+
+## Platform Features
+
+| Feature | Description |
+| :--- | :--- |
+| **Sacred Library** | Educational and creative resources |
+| **The Agora** | Ethical digital marketplace |
+| **My Sanctuary** | Personal and community environments |
+| **My Ledger** | Financial transparency and earnings management |
+| **Symposium** | Community discussion and knowledge exchange |
+| **Civic Virtue** | Participatory governance |
+| **School of Benevolence** | Ethical education and human development |
+| **Emotional Insights** | Optional, user-directed reflection |
+| **Reflection Room** | Privacy-centered personal reflection |
+| **Gateway** | Responsible onboarding and authorized access |
+| **Holding Garden** | Capacity-aware platform admission |
+
+Features remain subject to development, validation, and authorized release.
+
+---
+
+## Proprietary Technology
+
+EVONAIRE INC. is developing an interconnected portfolio of original technological systems and frameworks.
+
+### ClaimChain™
+
+Consent, authorization, intellectual property provenance, and evidence-integrity infrastructure.
+
+Designed to support accountable records of permissions, licensing, attribution, and revocation.
+
+### Live Rights™
+
+Permission-verification infrastructure designed to evaluate current authorization before protected information, content, or intellectual property is accessed or utilized.
+
+### UPstream™ Licensing
+
+A consent-first intellectual property licensing framework supporting:
+
+- Ownership
+- Authorized usage
+- Attribution
+- Licensing restrictions
+- Permission management
+- Revocation
+- Separately authorized artificial intelligence usage
+
+### Resonance Trust Synthesis — RTS
+
+A proposed trust, safety, capacity-management, and governance decision-support framework.
+
+RTS is intended to support accountable platform operations using documented and reviewable information without unauthorized psychological profiling or private mental-state inference.
+
+### Horae™
+
+Time-management and session-accountability infrastructure supporting authorized services, scheduling, and time-based operations.
+
+### GAIA
+
+A proposed ethical artificial intelligence architecture centered on human autonomy, bounded assistance, privacy, consent, and responsible interaction.
+
+GAIA is designed to respect individual boundaries, refusal, silence, and withdrawal of participation.
+
+### MirrorShield™
+
+A defensive cybersecurity architecture supporting privacy, application integrity, information protection, and operational resilience.
+
+### EvoCom
+
+A long-term research and communications initiative governed by scientific integrity, ethical development, consent, privacy, and technological feasibility.
+
+### Aegis
+
+A protection and resilience initiative supporting authorized defensive technologies, infrastructure integrity, operational continuity, and responsible technological development.
+
+> All proposed and research-stage technologies remain subject to scientific, technical, ethical, legal, and safety validation.
+
+---
+
+## Technology Stack
+
+The existing application foundation utilizes established software technologies while Evonaire develops its independently governed proprietary application architecture.
 
 | Category | Technology |
-|---|---|
-| Framework | [Next.js 14](https://nextjs.org/) (App Router) |
-| Language | TypeScript |
-| Styling | Tailwind CSS v4 |
-| UI Components | [shadcn/ui](https://ui.shadcn.com/) + [Radix UI](https://www.radix-ui.com/) |
-| Forms | [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/) |
-| Charts | [Recharts](https://recharts.org/) |
-| Icons | [Lucide React](https://lucide.dev/) |
-| Notifications | [Sonner](https://sonner.emilkowal.ski/) |
-| Font | [Geist](https://vercel.com/font) |
-| Analytics | [Vercel Analytics](https://vercel.com/analytics) |
+| :--- | :--- |
+| Frontend | [Next.js](https://nextjs.org/) |
+| Programming Languages | TypeScript, JavaScript, Python |
+| Backend | [Django](https://www.djangoproject.com/) |
+| API Framework | [Django REST Framework](https://www.django-rest-framework.org/) |
+| Styling | [Tailwind CSS](https://tailwindcss.com/) |
+| UI Components | [shadcn/ui](https://ui.shadcn.com/), [Radix UI](https://www.radix-ui.com/) |
+| Forms | React Hook Form |
+| Validation | Zod |
+| Data Visualization | Recharts |
+| Icons | Lucide React |
+| Typography | Geist |
+| Version Control | Git, GitHub |
+| Current Hosting | Vercel, DigitalOcean |
+| Target Hosting | Company-controlled computing infrastructure |
+| Architecture | Modular, role-based application architecture |
+
+Third-party technologies remain subject to their respective licensing requirements.
+
+EVONAIRE INC. does not claim ownership of independently owned frameworks, libraries, or technologies.
 
 ---
 
-## Project Structure
+## Frontend Architecture
 
-```
-evonaire-frontend-v1/
-├── app/                        # Next.js App Router pages
-│   ├── auth/                   # Authentication pages (login, register, activate)
-│   ├── admin/                  # Admin dashboard
-│   ├── creator/                # Creator studio dashboard
-│   ├── member/                 # Member library dashboard
-│   ├── moderate/               # Moderator dashboard
-│   ├── consent/                # Consent acceptance page
-│   ├── privacy/                # Privacy policy page
-│   ├── terms/                  # Terms of service page
-│   ├── dashboard/              # Generic post-login redirect
-│   ├── profile/                # User profile settings
-│   ├── layout.tsx              # Root layout (providers, nav, footer)
-│   ├── page.tsx                # Public landing page
-│   └── globals.css             # Global styles + design tokens
-│
-├── components/
-│   ├── ui/                     # Base UI primitives (shadcn/ui)
-│   ├── sanctuaries/            # Sanctuary-related components
-│   ├── moderation/             # Moderation dashboard components
-│   ├── rts/                    # Resonance Trust Score components
-│   ├── payments/               # Payment / premium tier components
-│   ├── navigation.tsx          # Role-aware top navigation bar
-│   ├── consent-guard.tsx       # Route-level consent enforcement
-│   ├── report-modal.tsx        # User content reporting modal
-│   ├── footer.tsx              # Global footer
-│   └── theme-provider.tsx      # next-themes wrapper
-│
-├── lib/
-│   ├── auth-context.tsx        # Global auth state (React Context)
-│   ├── auth.ts                 # AuthService — all API calls + type definitions
-│   ├── rts.ts                  # RTS API calls
-│   ├── sanctuaries.ts          # Sanctuary API calls
-│   ├── payments.ts             # Payments API calls
-│   └── utils.ts                # Shared utilities (cn helper, etc.)
-│
-├── public/                     # Static assets (logo, images)
-├── components.json             # shadcn/ui configuration
-├── next.config.mjs             # Next.js configuration
-└── package.json
-```
+The frontend architecture is designed to support:
+
+- Modular application development
+- Role-aware user experiences
+- Accessible and responsive interfaces
+- Centralized application services
+- Consent-aware navigation
+- Privacy-preserving interactions
+- Secure backend integration
+- Internationalization
+- Independently governed design systems
+- Infrastructure portability
+- Responsible dependency management
+- Long-term maintainability
+
+Authoritative authentication, authorization, licensing, and protected-data decisions must be enforced through approved backend services.
 
 ---
 
-## Getting Started
+## Independent Infrastructure
 
-### Prerequisites
+EVONAIRE INC. is pursuing a progressive transition from externally hosted infrastructure toward company-controlled computing environments.
 
-- Node.js 18+
-- npm or yarn
-- The Evonaire backend running locally (or a staging API URL)
+The objective is to reduce unnecessary reliance on external technology providers while preserving lawful interoperability, security, and operational continuity.
 
-### Installation
+### Infrastructure Objectives
 
-```bash
-# Clone the repository
-git clone <repository-url>
-cd evonaire-frontend-v1
+- Company-controlled computing environments
+- Independently administered servers
+- Proprietary application services
+- Company-controlled artificial intelligence systems
+- Independent data management
+- Independent deployment infrastructure
+- Secure source-code management
+- Responsible network administration
+- Independent observability
+- Data portability
+- Backup and disaster recovery
+- Sustainable computing
+- Long-term technological resilience
 
-# Install dependencies
-npm install
+### Infrastructure Roadmap
 
-# Start the development server
-npm run dev
-```
+| Phase | Objective |
+| :--- | :--- |
+| I | Infrastructure and dependency assessment |
+| II | Application portability and reproducible builds |
+| III | Company-controlled development environments |
+| IV | Independent data-management infrastructure |
+| V | Security, accessibility, and performance validation |
+| VI | Authorized production migration |
+| VII | Retirement of unnecessary external services |
+| VIII | Continuous proprietary infrastructure development |
 
-The app will be available at [http://localhost:3000](http://localhost:3000).
-
-### Available Scripts
-
-```bash
-npm run dev       # Start development server
-npm run build     # Build for production
-npm run start     # Start production server
-npm run lint      # Run ESLint
-```
-
----
-
-## Environment Variables
-
-Create a `.env.local` file in the root of the project:
-
-```env
-NEXT_PUBLIC_API_BASE_URL=http://localhost:8000/api
-```
-
-| Variable | Description | Default |
-|---|---|---|
-| `NEXT_PUBLIC_API_BASE_URL` | Base URL for the Django backend API | `/api` |
-
-> If `NEXT_PUBLIC_API_BASE_URL` is not set, the app falls back to `/api` which assumes a proxy is configured.
+The infrastructure transition is an ongoing strategic initiative and is not represented as completed.
 
 ---
 
-## Roles & Routing
+## Intellectual Property
 
-After login, users are routed to their role-specific dashboard. The `Navigation` component dynamically renders links based on the authenticated user's role.
+EVONAIRE INC. prioritizes the lawful protection and stewardship of its original intellectual property.
 
-| Role | Dashboard | Access |
-|---|---|---|
-| `member` | `/member` | Browse rituals, join sanctuaries, track play history |
-| `creator` | `/creator` | Upload rituals, view analytics, manage sanctuaries |
-| `moderator` | `/moderate` | Review pending rituals, manage moderation cases |
-| `admin` | `/admin` | Approve role requests, platform-level controls |
+Protected company-owned materials may include:
 
-All role routing is handled client-side via the `useAuth()` hook from `lib/auth-context.tsx`.
+- Original source code
+- Proprietary algorithms
+- Application architectures
+- Original research
+- Data models
+- Decision systems
+- Interface designs
+- Design systems
+- Original documentation
+- Educational materials
+- Brand assets
+- Proprietary technological frameworks
 
----
+Evonaire's intellectual property strategy emphasizes lawful ownership, provenance, authorized access, licensing integrity, and protection against unauthorized commercial exploitation.
 
-## Key Concepts
-
-### Rituals
-Content created by creators — typically audio journeys or reflective experiences. Each ritual has a care level that controls access:
-
-- **Level 1** — Public, accessible to all users
-- **Level 2 & 3** — Restricted, requires sanctuary membership
-
-### Sanctuaries
-Private communities created by creators. Members request to join; creators approve or reject. Approved members gain access to higher-level rituals within that sanctuary.
-
-### RTS (Resonance Trust Score)
-A dynamic score assigned to creators based on engagement, feedback, moderation signals, and activity. It governs sanctuary capacity growth and can trigger care/safety interventions.
-
-### Consent Gate
-Every authenticated user must accept the Privacy Policy and Terms of Service before accessing any protected route. This is enforced by `ConsentGuard` (`components/consent-guard.tsx`), which wraps the entire app and redirects to `/consent` if consent has not been recorded.
+Third-party intellectual property rights and applicable open-source licensing obligations are respected.
 
 ---
 
-## Architecture Decisions
+## Privacy and Consent
 
-### Centralized Auth Context
-All auth state lives in `lib/auth-context.tsx` via a single `AuthProvider`. This was introduced to fix session bugs caused by scattered local state. Every component reads from `useAuth()` — never from `localStorage` directly.
+Privacy is a foundational architectural requirement.
 
-**What `AuthProvider` manages:**
-- `user` — the full user profile object
-- `loading` — initial auth check state
-- `consentsAccepted` — whether the user has accepted the legal consent
-- `login`, `logout`, `refreshUser`, `acceptConsent` — auth actions
+Evonaire's intended systems are designed around:
 
-### Client-Side Auth Only
-There is no server-side session management. Auth tokens (`access_token`, `refresh_token`) are stored in `localStorage`. The `AuthService` in `lib/auth.ts` handles token refresh transparently — if a 401 is received, it automatically attempts a token refresh before retrying.
+- Data minimization
+- Purpose-specific authorization
+- Continuous and revocable consent
+- Transparent information practices
+- User-controlled permissions
+- Privacy-preserving records
+- Responsible data retention
+- Authorized information processing
+- Freedom to withdraw participation
+- Protection against unauthorized surveillance
+- Protection against unauthorized recording
+- Protection against non-consensual profiling
 
-### Service Layer Pattern
-All API communication is encapsulated in service classes and files under `lib/`. Components never call `fetch` directly. This keeps API logic centralized and makes it easy to update endpoints without touching component code.
-
-### No New Business Logic in Components
-Components are display-only. Business decisions (role checks, access control, consent enforcement) happen in `lib/` or dedicated guard components, not inside page components.
-
----
-
-## Component Guide
-
-### `components/navigation.tsx`
-Role-aware sticky navigation bar. Hidden on auth pages and the landing page. Reads `user.role` from `useAuth()` to render the correct nav links and dashboard redirect.
-
-### `components/consent-guard.tsx`
-Wraps all children. On every route change, checks if the authenticated user has `consentsAccepted === false` and redirects to `/consent` if so. Public routes (landing, auth pages) are exempt.
-
-### `components/rts/`
-A set of self-contained components for displaying and interacting with the Resonance Trust Score system:
-- `score-badge.tsx` — compact score display
-- `score-history.tsx` — historical chart
-- `creator-score-table.tsx` — admin/moderator overview table
-- `config-form.tsx` — admin RTS configuration
-- `flag-form.tsx` — flag a creator's RTS signal
-
-### `components/sanctuaries/`
-All sanctuary interaction components: sanctuary cards, member tables, join request forms, pending requests management, ritual assignment, and a full audit log view.
-
-### `components/moderation/`
-Components for the moderator dashboard: pending review queue, moderation stats, and a full case detail view with history.
+Participation in one service does not constitute blanket authorization for unrelated services, research, recording, artificial intelligence training, or secondary information usage.
 
 ---
 
-## API Integration
+## Security and Safety
 
-All API calls go through `lib/auth.ts` (`AuthService` class) and the smaller service files (`lib/rts.ts`, `lib/sanctuaries.ts`, `lib/payments.ts`).
+EVONAIRE INC. prioritizes lawful, defensive, and accountable cybersecurity.
 
-**Base URL:** Configured via `NEXT_PUBLIC_API_BASE_URL`.
+Security development objectives include:
 
-**Authentication:** Bearer token sent via `Authorization` header. The `getAuthHeaders()` method on `AuthService` reads the token from `localStorage`.
+- Application integrity
+- Infrastructure integrity
+- Unauthorized-access prevention
+- Secure authentication
+- Secure authorization
+- Intellectual property protection
+- Software supply-chain integrity
+- Data protection
+- Responsible vulnerability management
+- Privacy-preserving incident detection
+- Evidence integrity
+- Operational continuity
+- Disaster recovery
+- Non-retaliatory incident resolution
+- Protection against unauthorized replication
+- Protection against unauthorized exploitation
 
-**Token Refresh:** Handled automatically inside `getProfile()`. If a 401 is returned, `refreshToken()` is called and the original request is retried once. If the refresh fails, the user is logged out.
-
-### Key API Endpoints Used
-
-| Endpoint | Purpose |
-|---|---|
-| `POST /auth/login/` | Login, returns JWT pair |
-| `POST /auth/register/` | Register new user |
-| `GET /me/` | Fetch authenticated user profile |
-| `POST /auth/consent/` | Record consent acceptance |
-| `GET /rituals/public/` | Fetch all public rituals |
-| `GET /rituals/mine/` | Fetch creator's own rituals |
-| `POST /rituals/` | Upload a new ritual |
-| `GET /analytics/creator/dashboard/` | Creator metrics |
-| `GET /moderations/rituals/pending/` | Pending ritual reviews |
-| `GET /moderations/cases/` | All moderation cases |
-| `GET /sanctuaries/joined/` | Member's joined sanctuaries |
+Security effectiveness remains subject to implementation, testing, and independent verification.
 
 ---
 
-## Design System
+## Ethical Artificial Intelligence
 
-Evonaire uses a custom dark sanctuary theme defined as CSS custom properties in `app/globals.css`.
+Evonaire's artificial intelligence development is guided by:
 
-### Color Tokens
+- Human autonomy
+- Human oversight
+- Explicit authorization
+- Responsible data usage
+- Explainability
+- Accountability
+- Privacy preservation
+- Non-coercive interaction
+- Intellectual property integrity
+- Scientific integrity
+- Environmental responsibility
+- Appropriate human control
 
-| Token | Value | Usage |
-|---|---|---|
-| `--gold` | `#d9b574` | Primary accent, CTAs, icons |
-| `--gold-muted` | `#b8975a` | Secondary accent |
-| `--cream` | `#f3e5c8` | Warm text on dark backgrounds |
-| `--dark-navy` | `#0f171e` | Page background |
-| `--dark-navy-light` | `#1a2230` | Card backgrounds |
+Evonaire prohibits unauthorized experimentation, covert monitoring, unsolicited emotional profiling, and non-consensual inference of private mental states.
 
-### Typography
-Geist Sans (body) and Geist Mono (code), applied globally via CSS variables.
+Artificial intelligence research must remain grounded in demonstrable scientific evidence and appropriate safety review.
 
-### UI Components
-All base components (`Button`, `Card`, `Dialog`, `Badge`, etc.) come from shadcn/ui and are located in `components/ui/`. They are thin wrappers around Radix UI primitives, styled with Tailwind and `class-variance-authority`.
+---
+
+## Accessibility
+
+EVONAIRE INC. seeks to develop accessible technological environments that respect individual differences, languages, cultures, and communication preferences.
+
+Accessibility objectives include:
+
+- WCAG 2.2 AA alignment
+- Screen-reader compatibility
+- Keyboard navigation
+- Responsive interfaces
+- Reduced-motion preferences
+- Accessible typography
+- Appropriate color contrast
+- Multilingual support
+- Clear communication
+- Non-coercive interface design
+- Age-appropriate safeguards
+
+### Age-Appropriate Architecture
+
+| Category | Intended Access |
+| :--- | :--- |
+| Youth | Education-only environments with appropriate safeguards |
+| Adults | Authorized platform participation |
+| Elders | Education, teaching, knowledge-sharing, and authorized services |
+
+Accessibility and age-appropriate protections remain subject to implementation, testing, and applicable legal requirements.
+
+---
+
+## Environmental Responsibility
+
+Evonaire approaches technological development through a regenerative and resource-conscious perspective.
+
+Environmental objectives include:
+
+- Energy-efficient computing
+- Responsible hardware procurement
+- Renewable energy opportunities
+- Sustainable infrastructure
+- Efficient resource allocation
+- Reduced unnecessary computing
+- Responsible artificial intelligence workloads
+- Equipment repairability
+- Responsible electronic waste management
+- Long-term infrastructure durability
+- Measurable environmental accountability
+
+Technological independence should support both operational resilience and planetary responsibility.
+
+---
+
+## Research and Development
+
+EVONAIRE INC. maintains a future-facing research vision spanning:
+
+- Computer science
+- Artificial intelligence
+- Cybersecurity
+- Ethical technology
+- Human-computer interaction
+- Information science
+- Privacy engineering
+- Intellectual property systems
+- Sustainable computing
+- Communications science
+- Educational technology
+- Planetary systems science
+- Responsible neurotechnology research
+- Long-term technological resilience
+- Intergenerational technology governance
+
+Research initiatives are subject to scientific feasibility, ethical review, applicable law, appropriate authorization, and established safety requirements.
+
+Research concepts do not represent claims of existing technological capabilities.
+
+---
+
+## Organizational Independence
+
+EVONAIRE INC. is an independent organization.
+
+The company seeks to maintain authority over its original intellectual property, strategic direction, research, technological architecture, operational decisions, and public benefit mission.
+
+External software and infrastructure dependencies are evaluated according to:
+
+- Security
+- Licensing
+- Privacy
+- Interoperability
+- Sustainability
+- Operational necessity
+- Long-term independence
+
+References to third-party technologies do not establish ownership, endorsement, sponsorship, partnership, or organizational affiliation.
 
 ---
 
 ## Contributing
 
-### Branching
+Public visibility of this repository does not independently establish permission to modify, redistribute, or commercially exploit its contents.
 
-- `master` — stable, production-ready code
-- Feature branches: `v0/<short-description>` or `feat/<short-description>`
+Contributions must follow applicable repository licensing, authorized contribution procedures, and intellectual property requirements.
 
-### Before You Start
+### Development Standards
 
-1. Make sure you have the backend running locally and `NEXT_PUBLIC_API_BASE_URL` set correctly.
-2. Read through `lib/auth-context.tsx` and `lib/auth.ts` to understand the auth and data flow before touching any feature.
-3. Do not introduce new business logic into page or component files — keep it in `lib/`.
-4. Do not break or modify existing API calls unless a backend change has been confirmed.
+- Secure coding practices
+- Maintainable application architecture
+- Documented technical decisions
+- Accessible interface development
+- Responsible dependency management
+- Appropriate testing
+- Intellectual property integrity
+- Protection of confidential information
+- Ethical technological development
+- Authorized deployment procedures
 
-### Code Style
+Unauthorized access to private repositories, systems, or environments is prohibited.
 
-- TypeScript strict mode is expected — avoid `any` where possible.
-- Use `useAuth()` for any user/session data — never read from `localStorage` directly in components.
-- Keep components focused on rendering. Move side effects and data fetching to service files or hooks.
-- Tailwind only — no inline styles or external CSS files unless absolutely necessary.
+---
 
-### Running a Build Check
+## Responsible Disclosure
 
-```bash
-npm run build
-```
+EVONAIRE INC. supports responsible, good-faith reporting of security vulnerabilities.
 
-> Note: `eslint` and TypeScript errors are currently set to warn-only during builds (`ignoreDuringBuilds: true`). This is a temporary setting — fix lint errors before submitting PRs.
+Confidential security findings, credentials, personal information, and sensitive technical evidence must not be published in public GitHub issues.
+
+Security testing must remain within explicitly authorized scope and applicable law.
+
+Where available, refer to the repository's `SECURITY.md` for approved reporting procedures.
+
+---
+
+## Development Status
+
+**Status: Active Development**
+
+Evonaire's platform, proprietary systems, research initiatives, and independent infrastructure are undergoing progressive development.
+
+This repository represents a component of the broader Evonaire technological ecosystem.
+
+References to planned features, research initiatives, and architectural objectives do not constitute representations of:
+
+- Completed functionality
+- Verified security effectiveness
+- Regulatory approval
+- Scientific validation
+- Completed infrastructure independence
+
+Production releases remain subject to appropriate development, testing, review, and authorization.
+
+---
+
+## License and Copyright
+
+**Copyright © 2025–2026 EVONAIRE INC.**
+
+All rights reserved in company-owned original materials, except where permissions are expressly granted through applicable licenses or authorized agreements.
+
+Repository visibility does not independently grant an open-source license.
+
+Unauthorized reproduction, redistribution, commercial exploitation, intellectual property extraction, artificial intelligence training, sublicensing, or modification of proprietary materials is prohibited to the extent permitted by applicable law.
+
+Third-party software, libraries, frameworks, and assets retain their respective ownership and licensing conditions.
+
+Refer to the applicable repository `LICENSE` file and authorized agreements for governing permissions.
+
+---
+
+## Official Resources
+
+| Resource | Link |
+| :--- | :--- |
+| Official Website | [evonaire.ai](https://evonaire.ai) |
+| GitHub Organization | [github.com/evonaireai](https://github.com/evonaireai) |
+
+---
+
+<div align="center">
+
+# EVONAIRE INC.
+
+**Independent. Ethical. Protective. Regenerative.**
+
+Established May 30, 2025
+
+Delaware Public Benefit Corporation
+
+Developing technology for human autonomy, intellectual sovereignty, planetary wellbeing, and the generations yet to come.
+
+### Humanity · Earth · Technology · Responsibility
+
+🌏 🌍 🌎
+
+**Copyright © 2025–2026 EVONAIRE INC.**
+
+All rights reserved.
+
+</div>
