@@ -5,12 +5,14 @@
 //
 // Privacy posture for a wellness app: autocapture is off (it would send
 // clicked-element text, which can be user-written content), all inputs are
-// masked, and session replay masks every text node via maskTextFn — replays
-// show layout and interaction, never content. Person profiles exist only
-// for identified users, and identity lives in localStorage, not cookies.
-// FunnelEvent stays the marketing beacon; this is product analytics.
+// masked, and session replay masks every text node via maskTextFn plus
+// human-readable attributes via maskAttributeFn: replays show layout and
+// interaction, never content. Person profiles exist only for identified
+// users and carry no email, and identity lives in localStorage, not
+// cookies. FunnelEvent stays the marketing beacon; this is product
+// analytics.
 
-import type { PostHog } from "posthog-js"
+import type { CaptureResult, PostHog } from "posthog-js"
 
 // Credential-bearing URLs must never reach the analytics processor.
 // Activation, password-reset, and payment-return links carry tokens or
@@ -42,6 +44,28 @@ let clientPromise: Promise<PostHog | null> | null = null
 // can tell a real logout apart from an anonymous page load.
 let identifiedUserId: string | null = null
 
+// Exception autocapture forwards error messages and stack frames, and this
+// codebase's error paths can embed user-supplied values. Scrub the shapes
+// that are unambiguously sensitive: email addresses and long token-like
+// strings (JWTs, claim tokens, session ids). Type and stack frames stay so
+// the event keeps its debugging value.
+const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g
+const TOKEN_RE = /\b[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/g
+
+export function scrubExceptionText(text: string): string {
+  return text.replace(EMAIL_RE, "[email]").replace(TOKEN_RE, "[token]")
+}
+
+function scrubExceptionEvent(event: CaptureResult | null): void {
+  const list = event?.properties?.$exception_list
+  if (!Array.isArray(list)) return
+  for (const entry of list) {
+    if (entry && typeof entry === "object" && typeof entry.value === "string") {
+      entry.value = scrubExceptionText(entry.value)
+    }
+  }
+}
+
 export function isAnalyticsEnabled(): boolean {
   return typeof window !== "undefined" && Boolean(process.env.NEXT_PUBLIC_POSTHOG_KEY)
 }
@@ -64,8 +88,18 @@ export function initAnalytics(): Promise<void> {
       session_recording: {
         maskAllInputs: true,
         maskTextFn: () => "***",
+        // maskTextFn covers text nodes but not attributes, and this app puts
+        // user-authored strings into aria-label/title/alt (journal entries,
+        // reflection titles). Mask the attributes that can carry prose.
+        maskAttributeFn: (name, value) =>
+          ["aria-label", "aria-description", "aria-valuetext", "title", "alt", "placeholder"].includes(
+            name.toLowerCase(),
+          )
+            ? "***"
+            : value,
       },
       before_send: (event) => {
+        if (event?.event === "$exception") scrubExceptionEvent(event)
         const props = event?.properties
         if (!props) return event
         for (const key of [
@@ -89,7 +123,7 @@ export function initAnalytics(): Promise<void> {
 }
 
 // The SDK loads lazily, so helpers chain off the init promise rather than a
-// resolved client — an event fired during the import window is not dropped.
+// resolved client: an event fired during the import window is not dropped.
 function withClient(fn: (ph: PostHog) => void): void {
   if (!clientPromise) return
   void clientPromise.then((ph) => {
@@ -130,7 +164,7 @@ export interface AnalyticsUser {
 
 // Called whenever the auth context's user changes. Identifies the account
 // once per id, and resets the distinct id only on a real identified→
-// anonymous transition (logout) — resetting on every anonymous page load
+// anonymous transition (logout): resetting on every anonymous page load
 // would fragment anonymous session stats.
 export function syncAnalyticsUser(user: AnalyticsUser | null): void {
   if (user?.id != null) {
@@ -138,7 +172,6 @@ export function syncAnalyticsUser(user: AnalyticsUser | null): void {
     if (identifiedUserId === id) return
     identifiedUserId = id
     identifyAnalyticsUser(id, {
-      email: user.email,
       role: user.role,
       subscription_plan: user.subscription_plan,
       subscription_status: user.subscription_status,
