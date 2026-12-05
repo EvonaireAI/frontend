@@ -45,8 +45,7 @@ export interface CreatorListening {
 
 class ListeningService {
   private getAuthHeaders(): Record<string, string> {
-    const token = localStorage.getItem("access_token")
-    return token ? { Authorization: `Bearer ${token}` } : {}
+    return {}
   }
 
   // period is "YYYY-MM"; omitted = current UTC month

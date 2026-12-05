@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
-// authedFetch attaches the current access token, retries once on 401 after
-// a deduplicated refresh, and refuses to replay a request under a different
-// account than the one it was sent for.
+// authedFetch attaches the cookie session via credentials:"include", drops
+// any Authorization header a caller still passes, retries once on 401 after
+// a deduplicated cookie refresh, and refuses to replay a request under a
+// different account than the one it was sent for. The session_uid marker is
+// the only synchronous signal of which account the session belongs to.
 
 const { authedFetch } = await import('../lib/authed-fetch.ts')
 
@@ -15,8 +17,6 @@ globalThis.localStorage = {
   clear: () => store.clear(),
 }
 globalThis.window = globalThis
-
-const jwt = (userId) => `h.${btoa(JSON.stringify({ user_id: userId }))}.s`
 
 let calls
 function stubFetch(handler) {
@@ -31,28 +31,29 @@ const authOf = (call) => new Headers(call.init.headers).get('Authorization')
 
 function reset() {
   store.clear()
-  store.set('refresh_token', 'refresh-1')
+  store.set('session_uid', '7')
   stubFetch(() => jsonResponse(200, { ok: true }))
 }
 
-test('non-401 responses pass through with the caller token attached', async () => {
+test('requests go out with credentials include and no Authorization header', async () => {
   reset()
-  store.set('access_token', 'token-a')
-  const res = await authedFetch('/api/things/', { headers: { 'Content-Type': 'application/json' } })
+  const res = await authedFetch('/api/things/', {
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer stale' },
+  })
   assert.equal(res.status, 200)
   assert.equal(calls.length, 1)
-  assert.equal(authOf(calls[0]), 'Bearer token-a')
+  assert.equal(calls[0].init.credentials, 'include')
+  assert.equal(authOf(calls[0]), null)
   assert.equal(new Headers(calls[0].init.headers).get('Content-Type'), 'application/json')
 })
 
-test('a 401 triggers one refresh and a retry carrying the new token', async () => {
+test('a 401 triggers one cookie refresh and a retry', async () => {
   reset()
-  store.set('access_token', jwt(7))
   let refreshed = false
   stubFetch((url) => {
     if (url.endsWith('/auth/refresh/')) {
       refreshed = true
-      return jsonResponse(200, { access: jwt(7), refresh: 'refresh-2' })
+      return jsonResponse(200, { access: 'a2' })
     }
     return refreshed ? jsonResponse(200, { ok: true }) : jsonResponse(401)
   })
@@ -61,18 +62,18 @@ test('a 401 triggers one refresh and a retry carrying the new token', async () =
   assert.equal(res.status, 200)
   assert.equal(calls.length, 3)
   assert.equal(calls[1].url, '/api/auth/refresh/')
-  assert.equal(authOf(calls[2]), `Bearer ${jwt(7)}`)
-  assert.equal(store.get('refresh_token'), 'refresh-2')
+  assert.equal(calls[1].init.credentials, 'include')
+  assert.equal(calls[1].init.body, '{}')
+  assert.equal(calls[2].init.credentials, 'include')
 })
 
 test('concurrent 401s share a single refresh', async () => {
   reset()
-  store.set('access_token', jwt(7))
   let refreshCalls = 0
   stubFetch((url) => {
     if (url.endsWith('/auth/refresh/')) {
       refreshCalls++
-      return jsonResponse(200, { access: jwt(7) })
+      return jsonResponse(200, { access: 'a2' })
     }
     return refreshCalls > 0 ? jsonResponse(200) : jsonResponse(401)
   })
@@ -85,7 +86,6 @@ test('concurrent 401s share a single refresh', async () => {
 
 test('a failed refresh returns the original 401', async () => {
   reset()
-  store.set('access_token', jwt(7))
   stubFetch((url) => (url.endsWith('/auth/refresh/') ? jsonResponse(500) : jsonResponse(401)))
 
   const res = await authedFetch('/api/things/')
@@ -93,9 +93,9 @@ test('a failed refresh returns the original 401', async () => {
   assert.equal(calls.length, 2)
 })
 
-test('unauthenticated requests never trigger a refresh', async () => {
+test('requests without a session marker never trigger a refresh', async () => {
   reset()
-  store.delete('refresh_token')
+  store.delete('session_uid')
   stubFetch(() => jsonResponse(401))
   const res = await authedFetch('/api/public/')
   assert.equal(res.status, 401)
@@ -104,8 +104,7 @@ test('unauthenticated requests never trigger a refresh', async () => {
 
 test('a second 401 after refresh is returned, not retried', async () => {
   reset()
-  store.set('access_token', jwt(7))
-  stubFetch((url) => (url.endsWith('/auth/refresh/') ? jsonResponse(200, { access: jwt(7) }) : jsonResponse(401)))
+  stubFetch((url) => (url.endsWith('/auth/refresh/') ? jsonResponse(200, { access: 'a2' }) : jsonResponse(401)))
 
   const res = await authedFetch('/api/things/')
   assert.equal(res.status, 401)
@@ -114,10 +113,9 @@ test('a second 401 after refresh is returned, not retried', async () => {
 
 test('an account switch mid-request blocks the retry', async () => {
   reset()
-  store.set('access_token', jwt(7))
   stubFetch((url) => {
-    if (url.endsWith('/auth/refresh/')) return jsonResponse(200, { access: jwt(9) })
-    store.set('access_token', jwt(9))
+    if (url.endsWith('/auth/refresh/')) return jsonResponse(200, { access: 'a9' })
+    store.set('session_uid', '9')
     return jsonResponse(401)
   })
 
@@ -126,17 +124,14 @@ test('an account switch mid-request blocks the retry', async () => {
   assert.equal(calls.length, 1)
 })
 
-test('a retry after refresh still under the wrong account is not sent', async () => {
+test('a session change during refresh blocks the retry', async () => {
   reset()
-  store.set('access_token', jwt(7))
-  let refreshCalls = 0
   stubFetch((url) => {
     if (url.endsWith('/auth/refresh/')) {
-      refreshCalls++
-      store.set('access_token', jwt(9))
-      return jsonResponse(200, { access: jwt(9) })
+      store.set('session_uid', '9')
+      return jsonResponse(200, { access: 'a9' })
     }
-    return refreshCalls > 0 ? jsonResponse(200) : jsonResponse(401)
+    return jsonResponse(401)
   })
 
   const res = await authedFetch('/api/things/')

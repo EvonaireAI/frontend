@@ -17,8 +17,7 @@ import { tr } from "./i18n/index.ts"
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "/api"
 
 function authHeaders(): Record<string, string> {
-  const token = typeof window !== "undefined" ? localStorage.getItem("access_token") : null
-  return token ? { Authorization: `Bearer ${token}` } : {}
+  return {}
 }
 
 export class AdminApiError extends Error {

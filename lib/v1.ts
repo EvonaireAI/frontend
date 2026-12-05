@@ -3,9 +3,7 @@
 // contract; problem+json bodies surface as V1Error with the RFC 7807 code.
 
 function getAuthHeaders(): Record<string, string> {
-  if (typeof window === "undefined") return {}
-  const token = localStorage.getItem("access_token")
-  return token ? { Authorization: `Bearer ${token}` } : {}
+  return {}
 }
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "/api"
@@ -25,7 +23,11 @@ export class V1Error extends Error {
 
 async function v1<T>(path: string, init?: RequestInit, admin = false): Promise<T> {
   const headers = { ...getAuthHeaders(), ...(init?.headers as Record<string, string>) }
-  const res = await fetch(`${admin ? ADMIN_V1 : V1}${path}`, { ...init, headers })
+  const res = await fetch(`${admin ? ADMIN_V1 : V1}${path}`, {
+    ...init,
+    headers,
+    credentials: "include",
+  })
   const body = res.status === 204 ? null : await res.json().catch(() => null)
   if (!res.ok) {
     const code = (body && (body.code || body.title)) || `HTTP_${res.status}`

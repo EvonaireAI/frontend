@@ -62,8 +62,7 @@ export interface MetricsFunnel {
 
 class MetricsService {
   private getAuthHeaders(): Record<string, string> {
-    const token = localStorage.getItem("access_token")
-    return token ? { Authorization: `Bearer ${token}` } : {}
+    return {}
   }
 
   private async get<T>(path: string, notFoundFallback?: T): Promise<T> {

@@ -97,11 +97,7 @@ export interface MarketingDashboard {
 }
 
 function authHeaders(extra?: Record<string, string>): Record<string, string> {
-  const token = typeof window !== "undefined" ? localStorage.getItem("access_token") : null
-  return {
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    ...(extra || {}),
-  }
+  return { ...(extra || {}) }
 }
 
 async function parseErrorMessage(response: Response, fallback: string): Promise<string> {

@@ -45,9 +45,7 @@ export interface Invoice {
 }
 
 function getAuthHeaders(): Record<string, string> {
-  if (typeof window === "undefined") return {}
-  const token = localStorage.getItem("access_token")
-  return token ? { Authorization: `Bearer ${token}` } : {}
+  return {}
 }
 
 export async function fetchSubscription(): Promise<SubscriptionDetails> {

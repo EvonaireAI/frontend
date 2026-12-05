@@ -14,7 +14,7 @@ registerHooks({
   },
 })
 
-// localStorage/window mocks — the lib reads tokens through them.
+// localStorage/window mocks — the lib reads the session marker through them.
 const store = new Map()
 globalThis.localStorage = {
   getItem: (k) => (store.has(k) ? store.get(k) : null),
@@ -44,10 +44,9 @@ const denial = {
   remaining: 2,
 }
 
-function setSession({ access = 'A_ACCESS', refresh = 'A_REFRESH' } = {}) {
+function setSession({ uid = 'uid-a' } = {}) {
   store.clear()
-  if (access !== null) store.set('access_token', access)
-  if (refresh !== null) store.set('refresh_token', refresh)
+  if (uid !== null) store.set('session_uid', uid)
 }
 
 // A completion listener that mimics the modal host: queues each request so
@@ -118,7 +117,7 @@ test('an account switch during the modal abandons the retry', async () => {
     const request = await host.next()
     // A -> B while the modal is open; the first account's action must not
     // replay under B's credentials.
-    setSession({ access: 'B_ACCESS', refresh: 'B_REFRESH' })
+    setSession({ uid: 'uid-b' })
     request.resolve()
     await assert.rejects(run, GatewaySessionChangedError)
     assert.equal(calls, 1)
@@ -166,7 +165,7 @@ test('progress events carry the tag captured before their request', () => {
       tag,
     )
     assert.equal(seen.length, 1)
-    assert.equal(seen[0][1], 'A_ACCESS')
+    assert.equal(seen[0][1], 'uid-a')
     assert.equal(seen[0][0].answered_count, 2)
   } finally {
     off()
@@ -176,11 +175,11 @@ test('progress events carry the tag captured before their request', () => {
 test('the session tag reflects the token at capture time, not emit time', () => {
   setSession()
   const tag = captureGatewaySessionTag()
-  setSession({ access: 'B_ACCESS', refresh: 'B_REFRESH' })
+  setSession({ uid: 'uid-b' })
   // The response resolved after the switch: the tag still names A's session,
   // which is what lets the listener drop it.
-  assert.equal(tag, 'A_ACCESS')
-  assert.notEqual(tag, localStorage.getItem('access_token'))
+  assert.equal(tag, 'uid-a')
+  assert.notEqual(tag, localStorage.getItem('session_uid'))
 })
 
 test('requestGatewayCompletion rejects when no host is mounted', async () => {

@@ -4,6 +4,12 @@ import { authedFetch } from "./authed-fetch"
 import { clearDeviceId } from "./device-identity"
 import { toApiError } from "./api-errors"
 import { unwrapList } from "./moderation"
+import {
+  LEGACY_ACCESS_KEY,
+  LEGACY_REFRESH_KEY,
+  SESSION_UID_KEY,
+  sessionUid,
+} from "./auth-storage"
 import { tr } from "./i18n/index.ts"
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "/api"
@@ -189,9 +195,25 @@ export interface ReviewResponse {
 }
 
 class AuthService {
+  // The session lives in httpOnly cookies; authedFetch attaches it via
+  // credentials:"include". This stays so existing call sites keep compiling
+  // — it deliberately returns no headers.
   getAuthHeaders(): Record<string, string> {
-    const token = localStorage.getItem("access_token")
-    return token ? { Authorization: `Bearer ${token}` } : {}
+    return {}
+  }
+
+  // The account id claim in a SimpleJWT access token. Used once at login
+  // to seed the session_uid marker before the profile fetch confirms it.
+  private jwtUserId(token: string): string | null {
+    const segment = token.split(".")[1]
+    if (!segment) return null
+    try {
+      const payload = JSON.parse(atob(segment.replace(/-/g, "+").replace(/_/g, "/")))
+      const id = payload?.user_id ?? payload?.sub
+      return id == null ? null : String(id)
+    } catch {
+      return null
+    }
   }
 
   async register(data: {
@@ -221,6 +243,7 @@ class AuthService {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password }),
+      credentials: "include",
     })
 
     if (!response.ok) {
@@ -229,9 +252,13 @@ class AuthService {
     }
 
     const data = await response.json()
-    localStorage.setItem("access_token", data.access)
-    localStorage.setItem("refresh_token", data.refresh)
-    document.cookie = `session=1; path=/; SameSite=Lax`
+    // The tokens stay in the httpOnly cookies the server just set; only the
+    // non-credential account marker is kept for synchronous auth checks.
+    const uid = this.jwtUserId(data.access)
+    if (uid) localStorage.setItem(SESSION_UID_KEY, uid)
+    if (typeof document !== "undefined") {
+      document.cookie = `session=1; path=/; SameSite=Lax`
+    }
     return data
   }
 
@@ -265,56 +292,37 @@ class AuthService {
   }
 
   async refreshToken() {
-    const refreshToken = localStorage.getItem("refresh_token")
-    if (!refreshToken) throw new Error(tr("No refresh token available"))
-
+    // The refresh token rides the path-scoped httpOnly cookie; the body is
+    // empty on purpose so cookie rotation is the only path exercised.
     const response = await fetch(`${API_BASE_URL}/auth/refresh/`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ refresh: refreshToken }),
+      body: "{}",
+      credentials: "include",
     })
 
     if (!response.ok) {
-      localStorage.removeItem("access_token")
-      localStorage.removeItem("refresh_token")
+      this.logout()
       throw new Error(tr("Token refresh failed"))
     }
 
-    const data = await response.json()
-    localStorage.setItem("access_token", data.access)
-    // Backends that rotate refresh tokens (e.g. SimpleJWT
-    // ROTATE_REFRESH_TOKENS) return a new `refresh` and blacklist the old
-    // one — keep it or the next refresh fails. Non-rotating backends omit
-    // the field, so leave the stored token alone when it is absent.
-    if (data.refresh) localStorage.setItem("refresh_token", data.refresh)
-    return data
+    return response.json()
   }
 
   async getProfile(): Promise<User> {
-    const requestProfile = () => fetch(`${API_BASE_URL}/me/`, {
-      headers: this.getAuthHeaders(),
-    })
-    let response = await requestProfile()
+    const response = await authedFetch(`${API_BASE_URL}/me/`)
 
     if (response.status === 401) {
-      try {
-        await this.refreshToken()
-      } catch {
-        this.logout()
-        throw new Error(tr("Authentication required"))
-      }
-      response = await requestProfile()
-      if (response.status === 401) {
-        this.logout()
-        throw new Error(tr("Authentication required"))
-      }
+      this.logout()
+      throw new Error(tr("Authentication required"))
     }
-
     if (!response.ok) {
       throw new Error(tr("Failed to fetch profile"))
     }
 
-    return response.json()
+    const user: User = await response.json()
+    localStorage.setItem(SESSION_UID_KEY, String(user.id ?? user.email))
+    return user
   }
 
   async updateProfile(data: FormData): Promise<User> {
@@ -625,21 +633,58 @@ class AuthService {
     return response.json()
   }
 
-  getToken(): string | null {
-    return localStorage.getItem("access_token")
+  // One-time migration for sessions created before the cookie cutover:
+  // exchange the stored refresh token for cookies, then drop the legacy
+  // keys. A definitive rejection clears them; a network failure leaves
+  // them so a retry can still migrate.
+  async migrateLegacySession(): Promise<void> {
+    if (typeof window === "undefined") return
+    const legacyRefresh = localStorage.getItem(LEGACY_REFRESH_KEY)
+    if (!legacyRefresh || sessionUid()) return
+    try {
+      const response = await fetch(`${API_BASE_URL}/auth/refresh/`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ refresh: legacyRefresh }),
+        credentials: "include",
+      })
+      if (!response.ok) {
+        localStorage.removeItem(LEGACY_ACCESS_KEY)
+        localStorage.removeItem(LEGACY_REFRESH_KEY)
+        return
+      }
+      const data = await response.json().catch(() => null)
+      const uid = data?.access ? this.jwtUserId(data.access) : null
+      if (uid) localStorage.setItem(SESSION_UID_KEY, uid)
+      localStorage.removeItem(LEGACY_ACCESS_KEY)
+      localStorage.removeItem(LEGACY_REFRESH_KEY)
+    } catch {
+      // Offline or API down — keep the legacy keys for the next attempt.
+    }
   }
 
   logout() {
-    localStorage.removeItem("access_token")
-    localStorage.removeItem("refresh_token")
+    // Server-side logout blacklists the refresh cookie and clears both
+    // session cookies; fire-and-forget so sync callers (route guards,
+    // unload handlers) are not blocked on the network.
+    fetch(`${API_BASE_URL}/auth/logout/`, {
+      method: "POST",
+      credentials: "include",
+      keepalive: true,
+    }).catch(() => {})
+    localStorage.removeItem(SESSION_UID_KEY)
+    localStorage.removeItem(LEGACY_ACCESS_KEY)
+    localStorage.removeItem(LEGACY_REFRESH_KEY)
     // The metering device id is scoped to one signed-in session, so accounts
     // that share a browser cannot be linked through it.
     clearDeviceId()
-    document.cookie = `session=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT`
+    if (typeof document !== "undefined") {
+      document.cookie = `session=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT`
+    }
   }
 
   isAuthenticated(): boolean {
-    return !!localStorage.getItem("access_token")
+    return sessionUid() !== null
   }
 
   // Consent API

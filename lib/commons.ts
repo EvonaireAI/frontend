@@ -2,7 +2,7 @@
 // care sessions, bundles, premium rituals) at license levels L1_open /
 // L2_guided, paid via Stripe Checkout destination charges. All money fields
 // are integer cents. Browse endpoints work logged-out; everything else needs
-// a Bearer access token.
+// the session cookie.
 
 import { authedFetch } from "./authed-fetch"
 import { fmtLocale, tr } from "./i18n/index.ts"
@@ -10,9 +10,7 @@ import { fmtLocale, tr } from "./i18n/index.ts"
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "/api"
 
 function getAuthHeaders(): Record<string, string> {
-  if (typeof window === "undefined") return {}
-  const token = localStorage.getItem("access_token")
-  return token ? { Authorization: `Bearer ${token}` } : {}
+  return {}
 }
 
 // ── Types (mirror docs/API_CONTRACTS.md — Session 07) ──────────────────────────

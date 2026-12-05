@@ -4,9 +4,7 @@ import { tr } from "./i18n/index.ts"
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "/api"
 
 function getAuthHeaders(): Record<string, string> {
-  if (typeof window === "undefined") return {}
-  const token = localStorage.getItem("access_token")
-  return token ? { Authorization: `Bearer ${token}` } : {}
+  return {}
 }
 
 // ── Types (mirror GET /api/payments/entitlements/) ─────────────────────────────

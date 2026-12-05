@@ -48,6 +48,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const init = async () => {
+      // Exchange pre-cutover localStorage tokens for session cookies before
+      // deciding whether a session exists.
+      await authService.migrateLegacySession()
       await refreshUser()
       setLoading(false)
     }

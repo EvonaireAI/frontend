@@ -9,6 +9,7 @@ import {
   type GatewayProgress,
 } from "@/lib/gateway-quiz"
 import { SessionScope } from "@/lib/session-scope"
+import { sessionUid } from "@/lib/auth-storage"
 
 interface GatewayContextType {
   // Null until the first status load; the chrome indicator hides while null.
@@ -61,7 +62,7 @@ export function GatewayProvider({ children }: { children: ReactNode }) {
       onGatewayProgress((next, sessionTag) => {
         if (
           sessionTag !== null &&
-          sessionTag === localStorage.getItem("access_token") &&
+          sessionTag === sessionUid() &&
           scope.current
         ) {
           setProgress(next)

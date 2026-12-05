@@ -5,6 +5,7 @@ import {
 } from "./entitlements"
 
 import { authedFetch } from "./authed-fetch"
+import { sessionUid } from "./auth-storage"
 import { tr } from "./i18n/index.ts"
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "/api"
@@ -76,9 +77,7 @@ export function toProgress(source: GatewayProgress): GatewayProgress {
 }
 
 function authHeaders(): HeadersInit {
-  if (typeof window === "undefined") return {}
-  const token = localStorage.getItem("access_token")
-  return token ? { Authorization: `Bearer ${token}` } : {}
+  return {}
 }
 
 async function parseError(response: Response, fallback: string): Promise<never> {
@@ -315,13 +314,12 @@ export function requestGatewayCompletion(denial: GatewayIncomplete): Promise<voi
 // ── Session currency ──────────────────────────────────────────────────────────
 // A gated action can outlive the session that started it: the completion modal
 // stays open while the user signs out and a different account signs in on the
-// same browser. The refresh token marks the session; a retry that would run
-// under a different marker is abandoned so the deferred action never lands on
-// the next account's credentials.
+// same browser. The session marker identifies the account; a retry that
+// would run under a different marker is abandoned so the deferred action
+// never lands on the next account's session.
 
 function sessionMarker(): string | null {
-  if (typeof window === "undefined") return null
-  return localStorage.getItem("refresh_token")
+  return sessionUid()
 }
 
 // Wrap a gated action (checkout / join / withdraw). On a gateway_incomplete
@@ -367,8 +365,7 @@ export function onGatewayProgress(listener: ProgressListener): () => void {
 // Call before awaiting the request whose response will be emitted — the tag
 // is only meaningful while it reflects the session the request ran under.
 export function captureGatewaySessionTag(): string | null {
-  if (typeof window === "undefined") return null
-  return localStorage.getItem("access_token")
+  return sessionUid()
 }
 
 export function emitGatewayProgress(progress: GatewayProgress, sessionTag: string | null): void {

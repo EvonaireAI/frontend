@@ -60,10 +60,11 @@ afterEach(() => {
 const reply = (status, body = {}) => ({ status, body })
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0))
 const refreshRequests = () => requests.filter((r) => r.url.includes('/auth/refresh/'))
+const logoutRequests = () => requests.filter((r) => r.url.includes('/auth/logout/'))
+const authOf = (request) => new Headers(request.headers).get('Authorization')
 
-test('a 401 on session start refreshes the token and retries', async () => {
-  store.set('access_token', 'a1')
-  store.set('refresh_token', 'r1')
+test('a 401 on session start refreshes via cookie and retries', async () => {
+  store.set('session_uid', 'acct-a')
   const meter = new PlaybackMeter(() => 0)
 
   pending.push(reply(401))
@@ -73,10 +74,13 @@ test('a 401 on session start refreshes the token and retries', async () => {
 
   assert.equal(requests.length, 3)
   assert.ok(requests[0].url.includes('/analytics/playback/start/'))
-  assert.equal(requests[0].headers.Authorization, 'Bearer a1')
-  assert.equal(JSON.parse(requests[1].body).refresh, 'r1')
+  assert.equal(requests[0].credentials, 'include')
+  assert.equal(authOf(requests[0]), null)
+  assert.ok(requests[1].url.includes('/auth/refresh/'))
+  assert.equal(requests[1].body, '{}')
+  assert.equal(requests[1].credentials, 'include')
   assert.ok(requests[2].url.includes('/analytics/playback/start/'))
-  assert.equal(requests[2].headers.Authorization, 'Bearer a2')
+  assert.equal(requests[2].credentials, 'include')
   assert.equal(meter.activeSessionId, 7)
   assert.equal(meter.listening, true)
 
@@ -86,8 +90,7 @@ test('a 401 on session start refreshes the token and retries', async () => {
 })
 
 test('concurrent 401s share a single token refresh', async () => {
-  store.set('access_token', 'a1')
-  store.set('refresh_token', 'r1')
+  store.set('session_uid', 'acct-a')
   const meter = new PlaybackMeter(() => 0)
   pending.push(reply(200, { session_id: 9, heartbeat_interval_seconds: 25 }))
   await meter.start(9)
@@ -102,7 +105,8 @@ test('concurrent 401s share a single token refresh', async () => {
   const eventRetries = requests.slice(-2)
   for (const r of eventRetries) {
     assert.ok(r.url.includes('/analytics/playback/event/'))
-    assert.equal(r.headers.Authorization, 'Bearer a2')
+    assert.equal(r.credentials, 'include')
+    assert.equal(authOf(r), null)
   }
 
   pending.push(reply(200))
@@ -111,26 +115,26 @@ test('concurrent 401s share a single token refresh', async () => {
 })
 
 test('a failed refresh returns the original 401 without retrying', async () => {
-  store.set('access_token', 'a1')
-  store.set('refresh_token', 'r1')
+  store.set('session_uid', 'acct-a')
   const meter = new PlaybackMeter(() => 0)
 
   pending.push(reply(401))
   pending.push(reply(401))
   await meter.start(5)
 
-  assert.equal(requests.length, 2)
+  // start + refresh + the logout call authService.logout() fires on failure
+  assert.equal(requests.length, 3)
+  assert.equal(logoutRequests().length, 1)
   assert.equal(meter.activeSessionId, null)
   // Unmetered playback still proceeds; the refresh failure cleared the session
   assert.equal(meter.listening, true)
-  assert.equal(store.get('access_token'), undefined)
+  assert.equal(store.get('session_uid'), undefined)
 
   meter.end()
 })
 
 test('non-401 responses never touch the refresh endpoint', async () => {
-  store.set('access_token', 'a1')
-  store.set('refresh_token', 'r1')
+  store.set('session_uid', 'acct-a')
   const meter = new PlaybackMeter(() => 0)
 
   pending.push(reply(200, { session_id: 3, heartbeat_interval_seconds: 25 }))
@@ -146,8 +150,7 @@ test('non-401 responses never touch the refresh endpoint', async () => {
 })
 
 test('a still-401 retry does not loop back into another refresh', async () => {
-  store.set('access_token', 'a1')
-  store.set('refresh_token', 'r1')
+  store.set('session_uid', 'acct-a')
   const meter = new PlaybackMeter(() => 0)
 
   pending.push(reply(401))
@@ -157,14 +160,13 @@ test('a still-401 retry does not loop back into another refresh', async () => {
 
   assert.equal(requests.length, 3)
   assert.equal(meter.activeSessionId, null)
-  assert.equal(store.get('access_token'), 'a2')
+  assert.equal(store.get('session_uid'), 'acct-a')
 
   meter.end()
 })
 
 test('session end refreshes and retries instead of dropping the close', async () => {
-  store.set('access_token', 'a1')
-  store.set('refresh_token', 'r1')
+  store.set('session_uid', 'acct-a')
   const meter = new PlaybackMeter(() => 0)
   pending.push(reply(200, { session_id: 4, heartbeat_interval_seconds: 25 }))
   await meter.start(4)
@@ -177,23 +179,17 @@ test('session end refreshes and retries instead of dropping the close', async ()
 
   const endRequests = requests.filter((r) => r.url.includes('/analytics/playback/end/'))
   assert.equal(endRequests.length, 2)
-  assert.equal(endRequests[1].headers.Authorization, 'Bearer a2')
+  assert.equal(endRequests[1].credentials, 'include')
 })
 
-// JWT-shaped tokens so post() can compare account identity across a 401.
-const jwt = (userId, jti = 'j') =>
-  `h.${Buffer.from(JSON.stringify({ user_id: userId, jti })).toString('base64url')}.s`
-
 test('a delayed 401 after an account switch is not refreshed or retried', async () => {
-  store.set('access_token', jwt('acct-a', 't1'))
-  store.set('refresh_token', 'r1')
+  store.set('session_uid', 'acct-a')
   const meter = new PlaybackMeter(() => 0)
 
   pending.push(reply(401))
   const started = meter.start(5)
   // The account changed while the start request was in flight
-  store.set('access_token', jwt('acct-b', 't2'))
-  store.set('refresh_token', 'r2')
+  store.set('session_uid', 'acct-b')
   await started
 
   assert.equal(requests.length, 1)
@@ -205,14 +201,12 @@ test('a delayed 401 after an account switch is not refreshed or retried', async 
 })
 
 test('a 401 after sign-out is not refreshed or retried', async () => {
-  store.set('access_token', jwt('acct-a', 't1'))
-  store.set('refresh_token', 'r1')
+  store.set('session_uid', 'acct-a')
   const meter = new PlaybackMeter(() => 0)
 
   pending.push(reply(401))
   const started = meter.start(5)
-  store.delete('access_token')
-  store.delete('refresh_token')
+  store.delete('session_uid')
   await started
 
   assert.equal(requests.length, 1)
@@ -222,21 +216,20 @@ test('a 401 after sign-out is not refreshed or retried', async () => {
 })
 
 test('a rotation for the same account still refreshes and retries', async () => {
-  store.set('access_token', jwt('acct-a', 't1'))
-  store.set('refresh_token', 'r1')
+  store.set('session_uid', 'acct-a')
   const meter = new PlaybackMeter(() => 0)
 
   pending.push(reply(401))
   const started = meter.start(5)
-  // A concurrent request refreshed first: token rotated, same account
-  store.set('access_token', jwt('acct-a', 't2'))
-  pending.push(reply(200, { access: jwt('acct-a', 't3') }))
+  // A concurrent request refreshed first; the marker still names the
+  // same account, so the retry is allowed.
+  pending.push(reply(200, { access: 'a3' }))
   pending.push(reply(200, { session_id: 7, heartbeat_interval_seconds: 25 }))
   await started
 
   assert.equal(requests.length, 3)
   assert.equal(refreshRequests().length, 1)
-  assert.equal(requests[2].headers.Authorization, `Bearer ${jwt('acct-a', 't3')}`)
+  assert.equal(requests[2].credentials, 'include')
   assert.equal(meter.activeSessionId, 7)
 
   pending.push(reply(200))
@@ -244,14 +237,20 @@ test('a rotation for the same account still refreshes and retries', async () => 
   await flush()
 })
 
-test('a refresh resolving under a different account still blocks the retry', async () => {
-  store.set('access_token', jwt('acct-a', 't1'))
-  store.set('refresh_token', 'r1')
+test('a session change during refresh blocks the retry', async () => {
+  store.set('session_uid', 'acct-a')
   const meter = new PlaybackMeter(() => 0)
 
+  // Flip the marker at the moment the refresh request goes out, so the
+  // post-refresh currency check sees the new session.
+  const inner = globalThis.fetch
+  globalThis.fetch = async (url, options) => {
+    if (String(url).includes('/auth/refresh/')) store.set('session_uid', 'acct-b')
+    return inner(url, options)
+  }
+
   pending.push(reply(401))
-  // The refresh minted a token for another session, not the sender's
-  pending.push(reply(200, { access: jwt('acct-b', 't9') }))
+  pending.push(reply(200, { access: 'a9' }))
   await meter.start(5)
 
   assert.equal(requests.length, 2)

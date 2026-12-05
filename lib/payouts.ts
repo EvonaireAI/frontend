@@ -36,9 +36,7 @@ export class PayoutsApiError extends Error {
 }
 
 function getAuthHeaders(): Record<string, string> {
-  if (typeof window === "undefined") return {}
-  const token = localStorage.getItem("access_token")
-  return token ? { Authorization: `Bearer ${token}` } : {}
+  return {}
 }
 
 async function toPayoutsError(res: Response, fallback: string): Promise<PayoutsApiError> {

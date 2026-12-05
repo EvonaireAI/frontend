@@ -149,8 +149,7 @@ export interface RoyaltyPeriodReport extends RoyaltyPeriod {
 
 class RoyaltiesService {
   private getAuthHeaders(): Record<string, string> {
-    const token = localStorage.getItem("access_token")
-    return token ? { Authorization: `Bearer ${token}` } : {}
+    return {}
   }
 
   private async request<T>(path: string, init?: RequestInit): Promise<T> {

@@ -153,8 +153,7 @@ const FLAG_SEVERITY_MAP: Record<string, string> = {
 
 class RTSService {
   private getAuthHeaders(): Record<string, string> {
-    const token = localStorage.getItem("access_token")
-    return token ? { Authorization: `Bearer ${token}` } : {}
+    return {}
   }
 
   // Creator endpoints
