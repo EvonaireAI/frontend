@@ -12,6 +12,31 @@
 
 import type { PostHog } from "posthog-js"
 
+// Credential-bearing URLs must never reach the analytics processor.
+// Activation, password-reset, and payment-return links carry tokens or
+// session ids in the query string, and /verify/<claim_token> carries its
+// token in the path. Pageviews would forward all of them verbatim, so
+// before_send strips query and hash from every URL property and masks the
+// verify segment. $pathname gets the same path mask since it has no query
+// string to strip.
+const VERIFY_PATH = /^\/verify\/[^/]+/
+
+export function sanitizeAnalyticsPath(pathname: string): string {
+  return pathname.replace(VERIFY_PATH, "/verify/[token]")
+}
+
+export function sanitizeAnalyticsUrl(href: string): string {
+  try {
+    const url = new URL(href)
+    url.search = ""
+    url.hash = ""
+    url.pathname = sanitizeAnalyticsPath(url.pathname)
+    return url.toString()
+  } catch {
+    return href
+  }
+}
+
 let clientPromise: Promise<PostHog | null> | null = null
 // The account this browser is currently identified as, so syncAnalyticsUser
 // can tell a real logout apart from an anonymous page load.
@@ -39,6 +64,23 @@ export function initAnalytics(): Promise<void> {
       session_recording: {
         maskAllInputs: true,
         maskTextFn: () => "***",
+      },
+      before_send: (event) => {
+        const props = event?.properties
+        if (!props) return event
+        for (const key of [
+          "$current_url",
+          "$referrer",
+          "$initial_current_url",
+          "$initial_referrer",
+        ] as const) {
+          const value = props[key]
+          if (typeof value === "string") props[key] = sanitizeAnalyticsUrl(value)
+        }
+        if (typeof props.$pathname === "string") {
+          props.$pathname = sanitizeAnalyticsPath(props.$pathname)
+        }
+        return event
       },
     })
     return posthog
