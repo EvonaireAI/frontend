@@ -11,6 +11,12 @@
     "*.sh": [
       "semicolon",
       "magic-number"
+    ],
+    "docs/CONTENT-PROTECTION.md": [
+      "emoji"
+    ],
+    "DESIGN.md": [
+      "magic-number"
     ]
   }
 }
