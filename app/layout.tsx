@@ -1,5 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
+import { headers } from "next/headers"
 import { Inter, Lexend, Playfair_Display } from "next/font/google"
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
@@ -31,11 +32,16 @@ export const metadata: Metadata = {
   generator: "v0.app",
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  // Reading headers() opts every route into dynamic rendering, which the
+  // nonce-based CSP requires: a statically prerendered page cannot carry a
+  // per-request nonce. middleware.ts sets x-nonce on each request.
+  const nonce = (await headers()).get("x-nonce") ?? undefined
+
   const fontStyle = `
 html {
   font-family: ${GeistSans.style.fontFamily};
@@ -49,7 +55,7 @@ html {
       <head>
         {/* Chrome 69 (Android 8.0) has no globalThis, and Next's runtime
             assigns to it before any polyfill chunk loads. Define it first. */}
-        <script dangerouslySetInnerHTML={{ __html: "if(typeof globalThis==='undefined'){window.globalThis=window}" }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: "if(typeof globalThis==='undefined'){window.globalThis=window}" }} />
         <style suppressHydrationWarning dangerouslySetInnerHTML={{ __html: fontStyle }} />
       </head>
       <body>

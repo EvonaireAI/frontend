@@ -2,11 +2,11 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 
-// middleware.ts holds two parallel lists: the prefixes it gates and the
-// matcher Next uses to decide whether the middleware runs at all. Adding a
-// route to one and forgetting the other is a silent fail-open, because an
-// unmatched route never reaches the check. `next/server` does not resolve
-// under plain Node, so the guard reads the two arrays from the source.
+// middleware.ts holds two lists with different jobs: the prefixes it gates
+// and the matcher Next uses to decide whether the middleware runs at all.
+// The matcher is now a catch-all because the CSP is per-request: a route
+// the matcher skips would be served with no CSP at all. `next/server`
+// does not resolve under plain Node, so the guard reads the source.
 
 const source = readFileSync(new URL('../middleware.ts', import.meta.url), 'utf8')
 
@@ -19,15 +19,18 @@ function stringsInArrayAfter(marker) {
   return [...source.slice(open, close).matchAll(/"([^"]*)"/g)].map((match) => match[1])
 }
 
-test('every protected prefix has a matcher entry in the same order', () => {
-  const routes = stringsInArrayAfter('const protectedRoutes')
+test('matcher is a catch-all so every HTML route gets the CSP', () => {
   const matcher = stringsInArrayAfter('matcher:')
+  assert.deepEqual(matcher, ['/((?!_next/).*)'])
+})
 
+test('protected prefixes are still gated inside the middleware body', () => {
+  const routes = stringsInArrayAfter('const protectedRoutes')
   assert.ok(routes.length > 0, 'protectedRoutes is empty')
-  assert.deepEqual(
-    routes.map((route) => `${route}/:path*`),
-    matcher,
-  )
+  for (const route of routes) {
+    assert.ok(source.includes(`pathname.startsWith(route)`), 'prefix check still present')
+    assert.ok(route.startsWith('/'), `${route} is an absolute path prefix`)
+  }
 })
 
 test('neither list repeats an entry', () => {

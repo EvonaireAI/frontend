@@ -69,11 +69,13 @@ Two build-time traps:
 1. `NEXT_PUBLIC_*` values must be present in the CI build environment.
    A missing var does not fail the build. The bundle ships the fallback
    or an empty value instead.
-2. `next.config.mjs` derives the CSP `connect-src`, `img-src`, and
-   `media-src` API origin from `NEXT_PUBLIC_API_BASE_URL` at build time.
-   Setting it to `https://api.evonaire.ai/api` whitelists the
-   `https://api.evonaire.ai` origin in the policy. If the value is wrong
-   at build time the CSP will be wrong for the life of that build.
+2. `lib/csp.ts` (called from `middleware.ts`) derives the CSP
+   `connect-src`, `img-src`, and `media-src` API origin from
+   `NEXT_PUBLIC_API_BASE_URL` at build time. `NEXT_PUBLIC_*` values are
+   inlined into the middleware bundle. Setting it to
+   `https://api.evonaire.ai/api` whitelists the `https://api.evonaire.ai`
+   origin in the policy. If the value is wrong at build time the CSP will
+   be wrong for the life of that build.
 
 ## Build and run
 
@@ -157,7 +159,7 @@ fails any run that is not the `main` branch, which blocks
 3. Fail fast unless `vars.NEXT_PUBLIC_API_BASE_URL` is an absolute
    `http(s)://<host>/api` URL, then export the `NEXT_PUBLIC_*` values
    from `vars.*` into the step env and run `npm run build`.
-   `next.config.mjs` derives the CSP API origins from that value at
+   `lib/csp.ts` derives the CSP API origins from that value at
    build time. A bad value ships requests that hit the frontend vhost
    or miss Django's `/api` mount.
 4. `npm prune --omit=dev --legacy-peer-deps`. `next`, `react`, and
