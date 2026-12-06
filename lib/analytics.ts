@@ -51,9 +51,23 @@ let identifiedUserId: string | null = null
 // the event keeps its debugging value.
 const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g
 const TOKEN_RE = /\b[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b/g
+// Single-segment secrets that are not JWT-shaped: Stripe session ids,
+// signed-token signature segments, API keys. The 40-char floor keeps
+// UUIDs (36) readable for debugging.
+const LONG_TOKEN_RE = /\b[A-Za-z0-9_-]{40,}\b/g
+// Error strings can embed the same credential-bearing URLs the pageview
+// sanitizer strips: absolute URLs lose query and hash, and the /verify/
+// claim-token segment is masked whether the URL is absolute or relative.
+const URL_IN_TEXT_RE = /https?:\/\/[^\s"'<>)\]]+/g
+const VERIFY_SEGMENT_RE = /\/verify\/[^/\s"'?#]+/g
 
 export function scrubExceptionText(text: string): string {
-  return text.replace(EMAIL_RE, "[email]").replace(TOKEN_RE, "[token]")
+  return text
+    .replace(EMAIL_RE, "[email]")
+    .replace(TOKEN_RE, "[token]")
+    .replace(LONG_TOKEN_RE, "[token]")
+    .replace(URL_IN_TEXT_RE, (href) => sanitizeAnalyticsUrl(href))
+    .replace(VERIFY_SEGMENT_RE, "/verify/[token]")
 }
 
 function scrubExceptionEvent(event: CaptureResult | null): void {

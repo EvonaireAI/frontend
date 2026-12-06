@@ -45,3 +45,29 @@ test('scrubs emails and JWT-shaped strings from exception text', () => {
   )
   assert.equal(scrubExceptionText('plain stack frame line'), 'plain stack frame line')
 })
+
+test('scrubs single-segment secrets but keeps UUIDs readable', () => {
+  assert.equal(
+    scrubExceptionText('checkout failed for cs_live_51NzExampleSessionIdWithEnoughChars1234567890'),
+    'checkout failed for [token]',
+  )
+  assert.equal(
+    scrubExceptionText('order 8fee0b90-cfa9-4a83-b0be-ea00ea046e44 not found'),
+    'order 8fee0b90-cfa9-4a83-b0be-ea00ea046e44 not found',
+  )
+})
+
+test('scrubs credential-bearing URLs inside exception text', () => {
+  assert.equal(
+    scrubExceptionText('request failed: https://app.evonaire.ai/auth/reset-password?token=sekret'),
+    'request failed: https://app.evonaire.ai/auth/reset-password',
+  )
+  assert.equal(
+    scrubExceptionText('verify failed for https://app.evonaire.ai/verify/u7Kx9Qp2/?ref=mail'),
+    'verify failed for https://app.evonaire.ai/verify/[token]/',
+  )
+  assert.equal(
+    scrubExceptionText('relative link /verify/u7Kx9Qp2/ rejected'),
+    'relative link /verify/[token]/ rejected',
+  )
+})
