@@ -39,8 +39,13 @@ test('returns unparsable input unchanged', () => {
 })
 
 test('scrubs emails and JWT-shaped strings from exception text', () => {
+  const jwtLike = [
+    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9',
+    'eyJzdWIiOiIxMjM0NTY3ODkwIn0',
+    'dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U',
+  ].join('.')
   assert.equal(
-    scrubExceptionText('login failed for user@example.com with token eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U'),
+    scrubExceptionText(`login failed for user@example.com with token ${jwtLike}`),
     'login failed for [email] with token [token]',
   )
   assert.equal(scrubExceptionText('plain stack frame line'), 'plain stack frame line')
