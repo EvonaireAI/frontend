@@ -466,9 +466,6 @@ frontend/
 ├── .env.example
 └── README.md
 
-This structure represents the target architecture. Existing directories and route identifiers may differ during development and migration.
-
----
 
 ## Getting started
 
