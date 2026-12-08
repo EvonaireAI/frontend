@@ -389,49 +389,82 @@ The following represents the intended standardized frontend organization.
 ```text
 frontend/
 ├── app/
-│ ├── gateway/
-│ ├── holding-garden/
-│ ├── seeker/
-│ ├── creator/
-│ ├── guardian/
-│ ├── steward/
-│ ├── sanctuary/
-│ ├── library/
-│ ├── agora/
-│ ├── symposium/
-│ ├── education/
-│ └── layout.tsx
+│   ├── gateway/
+│   ├── holding-garden/
+│   ├── seeker/
+│   ├── creator/
+│   ├── guardian/
+│   ├── steward/
+│   ├── sanctuary/
+│   ├── library/
+│   ├── agora/
+│   ├── ledger/
+│   ├── symposium/
+│   ├── civic-virtue/
+│   ├── education/
+│   ├── reflection/
+│   ├── settings/
+│   ├── privacy/
+│   ├── accessibility/
+│   ├── page.tsx
+│   └── layout.tsx
 ├── components/
-│ ├── accessibility/
-│ ├── consent/
-│ ├── dashboards/
-│ ├── forms/
-│ ├── governance/
-│ ├── navigation/
-│ ├── safety/
-│ └── ui/
+│   ├── accessibility/
+│   ├── consent/
+│   ├── dashboards/
+│   ├── forms/
+│   ├── governance/
+│   ├── navigation/
+│   │   ├── radial-compass/
+│   │   ├── mobile/
+│   │   └── desktop/
+│   ├── safety/
+│   ├── aegis/
+│   └── ui/
 ├── features/
-│ ├── authentication/
-│ ├── licensing/
-│ ├── philanthropy/
-│ ├── reflection/
-│ ├── education/
-│ └── rights/
+│   ├── authentication/
+│   ├── upstream/
+│   ├── philanthropy/
+│   ├── reflection/
+│   ├── education/
+│   │   ├── hypatia/
+│   │   └── academic-badges/
+│   ├── live-rights/
+│   ├── feedback-acknowledgment/
+│   ├── gaia/
+│   ├── familiar/
+│   ├── aegis/
+│   │   ├── privacy/
+│   │   ├── permissions/
+│   │   ├── revocation/
+│   │   └── affectus/
+│   ├── gateway/
+│   ├── holding-garden/
+│   └── privacy/
 ├── hooks/
 ├── lib/
-│ ├── api/
-│ ├── permissions/
-│ ├── validation/
-│ └── configuration/
+│   ├── api/
+│   ├── permissions/
+│   ├── validation/
+│   └── configuration/
 ├── public/
 ├── styles/
 ├── tests/
+│   ├── unit/
+│   ├── integration/
+│   ├── accessibility/
+│   └── e2e/
+├── docs/
 ├── types/
 ├── package.json
+├── package-lock.json
 ├── next.config.ts
 ├── tsconfig.json
+├── Dockerfile
+├── .dockerignore
+├── .gitignore
+├── .env.example
 └── README.md
-```
 
 This structure represents the target architecture. Existing directories and route identifiers may differ during development and migration.
 
