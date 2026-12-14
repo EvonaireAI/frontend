@@ -8,6 +8,7 @@
 const ALLOWED_HOSTS = [
   /^([a-z0-9-]+\.)*stripe\.com$/i,
   /^([a-z0-9-]+\.)*paddle\.com$/i,
+  /^([a-z0-9-]+\.)*polar\.sh$/i,
 ]
 
 export function isAllowedExternalUrl(raw: unknown): raw is string {
