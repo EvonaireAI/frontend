@@ -335,6 +335,12 @@ export default function LandingPage() {
             >
               {tr("Refund Policy")}
             </Link>
+            <a
+              href="mailto:support@evonaire.ai"
+              className="text-cream/50 hover:text-gold text-xs transition-colors"
+            >
+              {tr("Contact")}
+            </a>
           </div>
           <p className="text-cream/40 text-xs text-center break-words">{tr("A sanctuary for rituals and reflections.")}</p>
         </div>
