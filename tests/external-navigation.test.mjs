@@ -14,6 +14,9 @@ const ALLOWED = [
   'https://checkout.paddle.com/transaction/txn_01h',
   'https://sandbox-checkout.paddle.com/transaction/txn_01h',
   'https://customer-portal.paddle.com/cpl_123',
+  'https://checkout.polar.sh/polar-cs_123',
+  'https://sandbox-checkout.polar.sh/polar-cs_123',
+  'https://portal.polar.sh/customer/session',
 ]
 
 const DENIED = [
@@ -39,6 +42,10 @@ const DENIED = [
   'https://checkout-paddle.com/transaction/txn_01h',
   'https://notpaddle.com',
   'http://checkout.paddle.com/transaction/txn_01h',
+  'https://polar.sh.evil.com/phish',
+  'https://checkout-polar.sh/polar-cs_123',
+  'https://notpolar.sh',
+  'http://checkout.polar.sh/polar-cs_123',
   // Userinfo tricks — the real host sits after the @.
   'https://checkout.stripe.com@evil.com/',
   'https://user:pass@evil.com/',
@@ -62,7 +69,7 @@ test('stripe-hosted https URLs are allowed', () => {
   }
 })
 
-test('non-stripe/non-paddle, non-https, malformed, and lookalike URLs are denied', () => {
+test('non-processor, non-https, malformed, and lookalike URLs are denied', () => {
   for (const url of DENIED) {
     assert.equal(isAllowedExternalUrl(url), false, String(url))
   }
