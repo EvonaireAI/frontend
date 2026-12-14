@@ -74,7 +74,7 @@
   },
   "devDependencies": {
     "@csstools/postcss-cascade-layers": "^6.0.2",
-    "@csstools/postcss-oklab-function": "^4.0.12",
+    "@csstools/postcss-oklab-function": "^5.0.17",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26",
     "@types/react": "^19",
